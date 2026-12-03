@@ -1,0 +1,51 @@
+KẾT QUẢ THỰC HIỆN CHẶNG 3: HUMAN–AI DESIGN PASS
+            [MỨC TỰ TRỊ THẤP]                      [MỨC TỰ TRỊ TRUNG BÌNH]                      [MỨC TỰ TRỊ CAO]
+                OPTION A                                  OPTION B                                  OPTION C
+         In-line Inspector (User-Led)            Interactive Rubric Workspace               Pre-flight Audit Agent
+  Người chọn vùng → AI trích dẫn đối chiếu   Hai cột song song → AI map & gợi ý sửa    AI tự động quét toàn bài → Đề xuất Diff
+1. Bảng Ma Trận Quyết Định Thiết Kế (Human–AI Decision Table)
+Trụ cột thiết kế
+Option A: In-line Inspector (User-Led)
+Option B: Interactive Rubric Workspace (Co-creation)
+Option C: Pre-flight Audit Agent (Autonomous Agent)
+1. Expectation (Thiết lập kỳ vọng ban đầu)
+Mô hình: Người dùng coi AI như một chiếc "kính lúp" kiểm tra chéo từng đoạn.
+Giới hạn rõ ràng: Dưới khung văn bản có nhãn ghi rõ: "AI chỉ đối chiếu câu được bôi đen với đúng 1 tiêu chí bạn chọn — không đọc toàn bài và không phán đoán điểm số cuối cùng."
+Mô hình: Người dùng coi AI như một "trợ lý thư ký đối chiếu ma trận" song hành.
+Giới hạn rõ ràng: Tiêu đề cột Rubric hiển thị ghi chú: "AI tự động liên kết các câu văn với tiêu chí tương ứng. Kết quả chỉ mang tính gợi ý đối chiếu, không thay thế quyết định chấm của giảng viên."
+Mô hình: Người dùng coi AI như một "cổng kiểm toán an toàn" tự động trước giờ G.
+Giới hạn rõ ràng: Banner đầu trang cảnh báo: "Hệ thống quét tự động các rủi ro vi phạm rubric phổ biến. AI không tự động nộp bài và không đảm bảo điểm số tuyệt đối nếu thiếu lập luận chuyên sâu."
+2. Role & Agency (Phân vai & Quy tắc Triad: Act / Ask / Don't Act)
+• Act: Trích xuất nguyên văn câu chữ trong rubric và hiển thị tooltip giải thích tại sao câu này đạt/chưa đạt.
+• Ask: Hỏi xác nhận khi người dùng muốn chèn câu gợi ý sửa vào bài.
+• Don't Act: Tuyệt đối không tự ý sửa đổi văn bản hay tự chuyển sang đoạn văn tiếp theo.
+• Cost of Failure: Thấp — AI chỉ đưa ra gợi ý tại chỗ, người dùng đọc thấy vô lý có thể bấm tắt ngay.
+• Act: Tự động highlight các câu văn tương ứng trong bài nộp khi người dùng click vào một tiêu chí rubric.
+• Ask: Hiển thị 2 nút bấm riêng biệt: [Áp dụng gợi ý sửa] hoặc [Tự sửa] trước khi ghi đè vào văn bản.
+• Don't Act: Không tự động thay đổi nội dung bài làm nếu người dùng chưa bấm duyệt từng tiêu chí.
+• Cost of Failure: Trung bình — nếu AI map sai câu với tiêu chí, người dùng mất khoảng 1–2 phút để bỏ liên kết và đọc lại.
+• Act: Tự động phân tích file, gắn nhãn rủi ro (Critical / Minor / Pass) và tạo sẵn một bản thảo đề xuất thay đổi (Draft Diff).
+• Ask: Bắt buộc người dùng phải xem xét từng mục sửa đổi và bấm [Chấp thuận tất cả] hoặc [Chỉ sửa các mục đã chọn].
+• Don't Act: Tuyệt đối không tự bấm "Nộp bài lên LMS".
+• Cost of Failure: Cao — nếu AI tự viết lại làm sai lệch lập luận gốc hoặc mất giọng văn cá nhân, người dùng có nguy cơ bị điểm kém nếu không kiểm tra kỹ.
+3. Evidence & Uncertainty (Minh chứng & Độ bất định)
+• Evidence: Trích dẫn trực tiếp từ ngữ khóa trong rubric đối chiếu song song với câu văn của người dùng trong một bảng nhỏ.
+• Uncertainty: Khi câu văn quá ngắn hoặc mơ hồ, tooltip chuyển sang viền vàng và ghi: "Dữ liệu chưa rõ ràng: Không tìm thấy dẫn chứng kiểm thử cụ thể trong đoạn này."
+• Evidence: Hiển thị đường kẻ nối trực quan (hoặc đồng màu highlight) giữa dòng rubric và đoạn văn bản trong bài nộp.
+• Uncertainty: Bên cạnh mỗi tiêu chí có thanh chỉ số tin cậy: Khớp cao (Xanh), Khớp một phần (Vàng), Chưa tìm thấy dẫn chứng (Đỏ) kèm giải trình ngắn.
+• Evidence: Chế độ so sánh Side-by-Side Diff: Cột trái là câu văn gốc và tiêu chí vi phạm; Cột phải là câu văn đề xuất sửa kèm chú thích lý do tại sao sửa.
+• Uncertainty: Gắn nhãn phân loại rủi ro: [Khuyến nghị cao] cho lỗi thiếu minh chứng hiển hiện, và [Gợi ý tham khảo] cho lỗi diễn đạt ngữ nghĩa.
+4. Control & Recovery (Kiểm soát & Phục hồi khi AI sai)
+• Direct Control: Nút [X] để đóng tooltip ngay lập tức; nút [Thử lại] để chọn tiêu chí khác.
+• Fallback & Recovery: Văn bản bài làm gốc được giữ nguyên 100%, người dùng tiếp tục gõ tay bình thường mà không chịu bất kỳ tác động nào từ AI.
+• Direct Control: Có nút [Bỏ qua tiêu chí này], thanh công cụ sửa trực tiếp (In-place Rich Text Editor), và nút [Hoàn tác] cho từng đoạn áp dụng.
+• Fallback & Recovery: Nút [Khôi phục bài gốc] luôn hiển thị ở góc trên cùng để trả toàn bộ văn bản về trạng thái ban đầu chỉ sau 1 click.
+• Direct Control: Cho phép gạt công tắc Toggle từng thay đổi cụ thể (Accept / Reject per change); nút [Dừng phân tích] nếu file quét quá lâu.
+• Fallback & Recovery: Tải về song song hai phiên bản: File gốc và File sau sửa đổi. Mọi can thiệp của AI đều được lưu thành bản lịch sử (Version History) để người dùng khôi phục bất cứ lúc nào.
+2. Rà soát Dữ liệu và Đạo đức (Data & Privacy Check)
+Tác động phản hồi: Khi người dùng bấm Reject một gợi ý của AI ở cả 3 option, hệ thống lập tức ẩn gợi ý đó và không lặp lại gợi ý cùng loại trong phiên làm việc hiện tại.
+Quyền riêng tư: Bài làm và rubric chỉ được phân tích tạm thời trên bộ nhớ đệm (session-scoped cache), không dùng để huấn luyện lại mô hình công cộng và người dùng có nút bấm [Xóa toàn bộ dữ liệu quét] sau khi hoàn tất.
+🚪 Kiểm tra Gate 3 — Human Control (Quyền làm chủ của con người)
+[x] Ranh giới minh bạch: Phân định rõ ràng Người làm gì và AI làm gì (từ mức người dùng chủ động 100% ở Option A đến mức kiểm duyệt sau ở Option C).
+[x] Quy tắc Triad nghiêm ngặt: Cả 3 phương án đều tuân thủ nguyên tắc Don't Act tuyệt đối với hành động "Nộp bài" hoặc "Ghi đè mà không hỏi".
+[x] Đường thoát hiểm đầy đủ: Cả 3 phương án đều trang bị đầy đủ công cụ kiểm soát (Preview, Edit, Reject, Undo) và nút khôi phục bài gốc, đảm bảo khi AI ảo giác hoặc phân tích sai, người dùng không bao giờ bị mất bài làm trước giờ deadline.

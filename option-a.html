@@ -3,131 +3,112 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Option A · Kiểm tra từng đoạn theo rubric</title>
+<title>Option A · Kiểm tra từng phần</title>
 <style>
-:root{font-family:system-ui,sans-serif;color:#172536;background:#f3f6fa;line-height:1.55}
-*{box-sizing:border-box} body{margin:0} header{background:white;border-bottom:1px solid #dce3ec}
-.bar,main{max-width:1080px;margin:auto;padding:1rem 1.5rem}
-.bar,.actions{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
-.bar{justify-content:space-between} main{padding-top:2rem}
-h1,h2,h3,p{margin:0 0 .85rem} h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.2} h2{font-size:1.25rem} h3{font-size:1rem}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.3rem 0}
-.card{background:white;border:1px solid #dce3ec;border-radius:14px;padding:1.25rem;min-width:0}
-.muted,.eyebrow{color:#4e6074}.eyebrow{font-size:.85rem;font-weight:650}
-button{font:inherit;font-weight:650;border:1px solid #acbbcd;border-radius:8px;padding:.5rem .8rem;background:#fff;color:inherit;cursor:pointer}
-button:hover{background:#e8effa}.primary{background:#174483;color:#fff;border-color:#174483}.primary:hover{background:#123467}
-button:disabled{opacity:.55;cursor:not-allowed}
-button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #3976cf;outline-offset:3px}
-.segment{display:block;width:100%;text-align:left;padding:.8rem .95rem;margin-bottom:.85rem;border:1px solid #dce3ec;border-radius:10px;background:#f8fafd;font-weight:400}
-.segment:hover{background:#eef4fc;border-color:#9db7db}
-.segment[aria-pressed=true]{background:#fff6d6;border:2px solid #b57900}
-.segment-title{display:block;font-size:.85rem;font-weight:700;color:#28476a;margin-bottom:.25rem}
-blockquote,.notice,.ok-box{margin:.5rem 0 1rem;padding:.7rem .85rem;background:#eef4fc;border-left:3px solid #6c94cb}
-.notice{background:#fff5dc;border-color:#b57900}
-.ok-box{background:#eaf7ef;border-color:#1f7a45}
-label{display:block;margin-bottom:.35rem;font-weight:650}
-select,textarea{width:100%;font:inherit;padding:.55rem .6rem;border:1px solid #8191a5;border-radius:6px;background:#fff}
-textarea{resize:vertical}
-.field{margin-bottom:1rem}
-.inspector{margin-top:1.2rem;padding-top:1rem;border-top:1px solid #dce3ec}
-summary{cursor:pointer;font-weight:650} details{margin:.85rem 0}.content{white-space:pre-wrap;overflow-wrap:anywhere}
-#status,#outcome{margin:.7rem 0;color:#28476a}.actions{margin-top:1rem}
-@media(max-width:720px){.grid{grid-template-columns:1fr}}
+:root{font-family:Inter,"Segoe UI",system-ui,sans-serif;color:#172536;background:#f4f6f3;line-height:1.65;font-synthesis:none;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#e9f2ef 0,transparent 34rem),#f4f6f3}header{background:rgba(255,255,255,.92);border-bottom:1px solid #dce5e1;box-shadow:0 3px 14px #173a3010}
+.bar,main{max-width:1160px;margin:auto;padding:1rem 1.5rem}.bar,.actions{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}.bar{justify-content:space-between}.brand,.brand-copy,.header-actions{display:flex;align-items:center}.brand{gap:.7rem;min-width:0}.brand-mark{display:grid;place-items:center;width:2.45rem;height:2.45rem;border-radius:11px;background:#17675c;color:white;font-size:.8rem;font-weight:850;letter-spacing:-.04em}.brand-copy{align-items:flex-start;flex-direction:column;line-height:1.15}.brand-copy strong{font-size:.92rem;color:#173e39}.brand-copy small{font-size:.72rem;color:#73827d;margin-top:.22rem}.option-tag{margin-left:.45rem;padding:.3rem .6rem;border:1px solid #d6e4de;border-radius:999px;color:#17675c;background:#f3f8f5;font-size:.68rem;font-weight:800;letter-spacing:.06em}.header-actions{gap:.7rem}.demo-chip{display:inline-flex;align-items:center;gap:.4rem;color:#596e66;font-size:.75rem;font-weight:700}.demo-chip:before{content:"";width:.45rem;height:.45rem;border-radius:50%;background:#d49a2a;box-shadow:0 0 0 3px #d49a2a20}main{padding-top:clamp(1.6rem,4vw,3.25rem);padding-bottom:4rem}
+h1,h2,h3,p{margin:0 0 .85rem}h1{font-size:clamp(2rem,4vw,3rem);line-height:1.12;letter-spacing:-.035em;max-width:20ch;color:#152d2b}h2{font-size:1.2rem;line-height:1.3;letter-spacing:-.015em}h3{font-size:.94rem;line-height:1.35;color:#425653;margin-top:1.35rem}.eyebrow{display:inline-flex;align-items:center;gap:.45rem;color:#17675c;font-size:.76rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;margin-bottom:.8rem}.eyebrow:before{content:"";width:1.25rem;height:2px;border-radius:2px;background:#32a18a}
+#context>p:not(.eyebrow){max-width:68ch;color:#53635f;font-size:1.05rem}.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:1rem;margin:1.5rem 0}.card{background:#fff;border:1px solid #dce5e1;border-radius:18px;padding:clamp(1.1rem,2.5vw,1.6rem);min-width:0;box-shadow:0 8px 24px #243d3310}.card>h2:first-child{display:flex;align-items:center;gap:.55rem}.muted{color:#667772}.card .muted:first-of-type{font-size:.87rem}.card p,blockquote{overflow-wrap:anywhere}
+button{font:inherit;font-size:.92rem;font-weight:700;border:1px solid #b8c8c1;border-radius:10px;padding:.68rem .95rem;background:#fff;color:#183b35;cursor:pointer;transition:background .16s,border-color .16s,transform .16s,box-shadow .16s}button:hover{background:#edf5f1;border-color:#83a99b}button:active{transform:translateY(1px)}.primary{background:#17675c;color:#fff;border-color:#17675c;box-shadow:0 5px 12px #17675c25}.primary:hover{background:#11564d;border-color:#11564d}button:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #54a99b;outline-offset:3px}
+.segment{display:block;width:100%;text-align:left;padding:1rem 1.05rem;margin-bottom:.75rem;border:1px solid #dce5e1;border-radius:13px;background:#f8faf8;font-weight:400;line-height:1.6}.segment:hover{background:#eff7f3;border-color:#91b6a9}.segment[aria-pressed=true]{background:#e6f4ef;border:2px solid #218472;box-shadow:0 0 0 3px #21847218}.segment-title{display:block;font-size:.78rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#17675c;margin-bottom:.4rem}
+blockquote,.notice,.ok-box{margin:.55rem 0 1rem;padding:.9rem 1rem;background:#eff5f8;border:1px solid #dce9ed;border-left:4px solid #5b94a3;border-radius:0 12px 12px 0}.notice{background:#fff7e5;border-color:#f1dfb8;border-left-color:#c58a1b}.ok-box{background:#eaf6ef;border-color:#d4eadb;border-left-color:#248355}label{display:block;margin-bottom:.4rem;font-weight:700}select,textarea{width:100%;font:inherit;padding:.72rem .8rem;border:1px solid #b9c9c3;border-radius:10px;background:#fff;color:#172536}textarea{resize:vertical}.field{margin-bottom:1rem}.inspector{margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid #e2eae6}summary{cursor:pointer;font-weight:700;color:#17675c}details{margin:.9rem 0}.content{white-space:pre-wrap;overflow-wrap:anywhere}#status,#outcome{margin:.8rem 0;color:#245d53;font-weight:600}.actions{margin-top:1rem}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.bar,main{padding-left:1rem;padding-right:1rem}.brand{flex-wrap:wrap}.option-tag{margin-left:0}.demo-chip{display:none}.header-actions button{padding:.58rem .7rem}h1{max-width:18ch}.card{border-radius:15px}}
 </style>
 </head>
 <body>
-<header><div class="bar"><strong>Kiểm tra từng đoạn theo rubric</strong><button id="reset" type="button">Bắt đầu lại</button></div></header>
+<header><div class="bar"><div class="brand"><span class="brand-mark" aria-hidden="true">BS</span><span class="brand-copy"><strong>BaConSoc</strong><small>AI Tutor · Day 19</small></span><span class="option-tag">A · KIỂM TRA TỪNG PHẦN</span></div><div class="header-actions"><span class="demo-chip">Bản mô phỏng · dữ liệu minh họa</span><button id="reset" type="button">Làm lại từ đầu</button></div></div></header>
 <main>
 <!-- OPTION A · Bối cảnh. Kỳ vọng: đọc bài, hiểu mục tiêu, tự bắt đầu. Quan sát: người thử đọc bài hay rubric trước, có dừng lại vì chưa hiểu nhiệm vụ không. -->
 <section id="context">
 <p class="eyebrow">Bối cảnh</p>
-<h1>Rà soát báo cáo trước khi nộp</h1>
-<p>Bạn còn khoảng 3 tiếng để nộp bài lab lập trình. Báo cáo đã có bản nháp và bạn muốn biết phần nào đã đáp ứng tiêu chí bên dưới.</p>
+<h1>Kiểm tra bài trước khi nộp</h1>
+<p>Bạn còn khoảng 3 tiếng trước hạn nộp bài lab. Bản nháp đã xong, nhưng bạn chưa chắc phần giải thích kết quả đã đủ rõ chưa. Hãy xem thử AI có thể giúp bạn kiểm tra bài như thế nào.</p>
 <div class="grid">
-<article class="card"><h2>Báo cáo kiểm thử</h2><p class="muted">Dữ liệu tổng hợp để thử prototype</p><h3>Giả thuyết</h3><p data-fixture="hypothesis"></p><h3>Kết quả kiểm thử</h3><p data-fixture="original"></p></article>
-<aside class="card"><h2>Tiêu chí rubric</h2><p data-fixture="rubric"></p><h3>Nhiệm vụ</h3><p data-fixture="task"></p></aside>
+<article class="card"><h2>Bản nháp báo cáo</h2><p class="muted">Bài mẫu để dùng thử; đây không phải kết quả nghiên cứu thật.</p><h3>Dự đoán</h3><p data-fixture="hypothesis"></p><h3>Kết quả thử</h3><p data-fixture="original"></p></article>
+<aside class="card"><h2>Tiêu chí đánh giá</h2><p data-fixture="rubric"></p><h3>Bạn cần làm gì?</h3><p data-fixture="task"></p></aside>
 </div>
-<button class="primary" id="start" type="button">Bắt đầu</button>
+<button class="primary" id="start" type="button">Bắt đầu kiểm tra</button>
 </section>
 
 <!-- OPTION A · Tương tác. Kỳ vọng: người dùng tự chọn đoạn nghi vấn, chọn tiêu chí và bấm Đối chiếu; AI chỉ trích dẫn rubric và chỉ ra bằng chứng/điểm thiếu, không gợi ý câu sửa và không tự quét toàn bài. Quan sát: người thử có biết nên chọn đoạn nào và có nhận ra giới hạn của việc chỉ kiểm tra một phần không. -->
 <section id="workspace" hidden>
 <p class="eyebrow">Rà soát</p>
-<h1>Kiểm tra đoạn đã chọn</h1>
+<h1>Chọn phần muốn kiểm tra</h1>
 <p data-fixture="task"></p>
-<p class="muted">AI mô phỏng chỉ đối chiếu <strong>đoạn bạn chọn</strong> với tiêu chí được chọn. AI không tự quét phần còn lại của bài, không gợi ý câu sửa, không chạy code và không xác định điểm giảng viên sẽ chấm.</p>
+<p class="muted">Chọn một phần trong bài ở bên trái, chọn tiêu chí cần kiểm tra, rồi bấm <strong>Kiểm tra phần này</strong>. AI chỉ xem phần bạn chọn; AI không tự đọc phần còn lại hay sửa bài giúp bạn.</p>
 <div class="grid">
 <article class="card">
-<h2>Báo cáo kiểm thử</h2>
-<p class="muted">Chọn một đoạn để gọi AI đối chiếu:</p>
+<h2>Bài mẫu</h2>
+<p class="muted">Chọn phần bạn muốn kiểm tra:</p>
 <button type="button" class="segment" id="seg-hypothesis" aria-pressed="false">
-<span class="segment-title">Đoạn 1 · Giả thuyết</span>
+<span class="segment-title">Phần 1 · Dự đoán</span>
 <span id="text-hypothesis" class="content"></span>
 </button>
 <button type="button" class="segment" id="seg-original" aria-pressed="false">
-<span class="segment-title">Đoạn 2 · Kết quả kiểm thử</span>
+<span class="segment-title">Phần 2 · Kết quả thử</span>
 <span id="text-current" class="content"></span>
 </button>
-<details id="original-view" hidden><summary>Xem đoạn gốc</summary><p data-fixture="original"></p></details>
+<details id="original-view" hidden><summary>Xem nội dung ban đầu</summary><p data-fixture="original"></p></details>
 <form id="editor" hidden>
-<label for="revision">Sửa đoạn kết quả kiểm thử</label>
+<label for="revision">Tự sửa phần kết quả thử</label>
 <textarea id="revision" rows="6" required></textarea>
-<div class="actions"><button class="primary" type="submit">Lưu bản sửa</button><button type="button" id="cancel">Hủy sửa</button></div>
+<div class="actions"><button class="primary" type="submit">Lưu phần đã sửa</button><button type="button" id="cancel">Hủy</button></div>
 </form>
-<div class="actions"><button id="edit" type="button">Tự sửa đoạn kết quả</button><button id="undo" type="button" hidden>Hoàn tác lần sửa vừa rồi</button></div>
+<div class="actions"><button id="edit" type="button">Tự sửa phần kết quả</button><button id="undo" type="button" hidden>Hoàn tác lần sửa</button></div>
 <p id="status" role="status"></p>
 </article>
 
 <aside class="card">
-<h2>Công cụ đối chiếu</h2>
+<h2>Kiểm tra theo tiêu chí</h2>
 <div class="field">
-<label for="criterion">Tiêu chí rubric</label>
+<label for="criterion">Chọn tiêu chí cần kiểm tra</label>
 <select id="criterion">
-<option value="">-- Chọn tiêu chí để đối chiếu --</option>
+<option value="">-- Chọn một tiêu chí --</option>
 <option value="rubric" data-fixture="rubric"></option>
 </select>
 </div>
-<p class="muted" id="hint">Hãy chọn một đoạn ở cột bên trái và chọn tiêu chí rubric.</p>
-<div class="actions"><button class="primary" id="inspect" type="button" disabled>Đối chiếu</button></div>
+<p class="muted" id="hint">Hãy chọn một phần trong bài mẫu và một tiêu chí cần kiểm tra.</p>
+<div class="actions"><button class="primary" id="inspect" type="button" disabled>Kiểm tra phần này</button></div>
 
 <div id="inspector" class="inspector" hidden>
-<h3 id="inspector-title" tabindex="-1">Kết quả đối chiếu</h3>
-<p><strong>Đoạn đang xem:</strong> <span id="inspected-label"></span></p>
-<p><strong>Rubric liên quan:</strong></p>
+<h3 id="inspector-title" tabindex="-1">Kết quả kiểm tra</h3>
+<p><strong>Phần đang xem:</strong> <span id="inspected-label"></span></p>
+<p><strong>Tiêu chí:</strong></p>
 <blockquote data-fixture="rubric"></blockquote>
-<p><strong>Bằng chứng trong đoạn:</strong></p>
+<p><strong>Chi tiết tìm thấy trong bài:</strong></p>
 <blockquote id="inspected-evidence"></blockquote>
 <p id="finding-ok" class="ok-box" hidden></p>
 <p id="finding-notice" class="notice" hidden></p>
-<p class="muted">AI không đề xuất câu sửa. Bạn tự quyết định có chỉnh sửa đoạn văn ở cột bên trái hay giữ nguyên.</p>
-<div class="actions"><button type="button" id="close-inspector">Đóng</button><button type="button" id="pick-other">Chọn đoạn khác</button></div>
+<p class="muted">AI chỉ nêu điều đã tìm thấy hoặc còn thiếu. Bạn tự quyết định có sửa bài hay giữ nguyên.</p>
+<div class="actions"><button type="button" id="close-inspector">Đóng kết quả</button><button type="button" id="pick-other">Kiểm tra phần còn lại</button></div>
 </div>
 </aside>
 </div>
-<button class="primary" id="review" type="button">Xem lại quyết định</button>
+<button class="primary" id="review" type="button">Xem lại bài của tôi</button>
 </section>
 
 <!-- OPTION A · Kết quả. Kỳ vọng: xem đoạn cuối, quyết định lưu bản sửa hoặc giữ nguyên, tự tìm lại chỗ chỉnh và reset. -->
 <section id="result" hidden>
 <p class="eyebrow">Quyết định</p>
-<h1>Xem lại trước khi hoàn tất</h1>
+<h1>Bạn muốn giữ phiên bản nào?</h1>
 <div class="grid">
-<article class="card"><h2>Đoạn kết quả kiểm thử</h2><p class="content" id="final-text"></p><details><summary>Đối chiếu đoạn gốc</summary><p data-fixture="original"></p></details></article>
-<aside class="card"><h2>Tiêu chí rubric</h2><p data-fixture="rubric"></p><h3>Điều kiện bác bỏ trong bài gốc</h3><blockquote data-fixture="condition"></blockquote><h3>Kết quả kiểm thử trong bài gốc</h3><blockquote data-fixture="original"></blockquote><p class="notice">Bản mẫu gốc chưa có số liệu kiểm thử cụ thể. Hãy kiểm tra nội dung bạn muốn giữ trong bài.</p></aside>
+<article class="card"><h2>Phần kết quả thử hiện tại</h2><p class="content" id="final-text"></p><details><summary>Xem nội dung ban đầu</summary><p data-fixture="original"></p></details></article>
+<aside class="card"><h2>Tiêu chí đánh giá</h2><p data-fixture="rubric"></p><h3>Khi nào dự đoán này sai?</h3><blockquote data-fixture="condition"></blockquote><h3>Bài mẫu ghi nhận gì?</h3><blockquote data-fixture="original"></blockquote><p class="notice">Bài mẫu chưa có số lần thử hay thời gian tải cụ thể. Hãy giữ lại nội dung bạn cho là đúng.</p></aside>
 </div>
-<div class="actions"><button id="back" type="button">Quay lại rà soát</button><button id="keep" type="button">Giữ bài gốc</button><button class="primary" id="confirm" type="button">Xác nhận bản sửa</button></div>
+<div class="actions"><button id="back" type="button">Quay lại kiểm tra</button><button id="keep" type="button">Giữ nội dung ban đầu</button><button class="primary" id="confirm" type="button">Giữ phần tôi đã sửa</button></div>
 <p id="outcome" role="status"></p>
 </section>
 </main>
 
 <script>
 const fixture = {
-  hypothesis: 'Nếu thêm bộ nhớ đệm cho danh sách bài tập, thời gian tải ở lượt mở lại sẽ giảm so với bản chưa có bộ nhớ đệm. Giả thuyết bị bác bỏ nếu thời gian tải ở lượt mở lại bằng hoặc cao hơn bản đối chứng.',
-  original: 'Nhóm mở lại màn hình danh sách bài tập trên cả hai phiên bản. Phiên bản có bộ nhớ đệm có vẻ hiển thị danh sách nhanh hơn.',
+  hypothesis: 'Dự đoán: Nếu ứng dụng lưu tạm danh sách bài tập, lần mở sau sẽ nhanh hơn. Dự đoán này sai nếu danh sách đã lưu tạm không mở nhanh hơn danh sách chưa lưu tạm.',
+  original: 'Nhóm đã mở danh sách bài tập trên cả hai phiên bản. Bản có lưu tạm dữ liệu có vẻ hiển thị nhanh hơn.',
   rubric: 'Giả thuyết có tính phản biện và có dẫn chứng kiểm thử cụ thể.',
-  task: 'Kiểm tra bài mẫu theo tiêu chí này và quyết định sửa hay giữ nguyên nội dung bài.'
+  task: 'Hãy kiểm tra xem bài mẫu đã giải thích dự đoán và ghi đủ kết quả thử chưa. Sau đó chọn giữ nguyên hoặc tự sửa.',
+  condition: 'Dự đoán này sai nếu danh sách đã lưu tạm không mở nhanh hơn danh sách chưa lưu tạm.'
 };
-fixture.condition = fixture.hypothesis.slice(fixture.hypothesis.indexOf('Giả thuyết bị bác bỏ'));
 
 const byId = id => document.getElementById(id);
 for (const node of document.querySelectorAll('[data-fixture]')) {
@@ -162,14 +143,14 @@ function render() {
   byId('inspect').disabled = !selectedSegment || !hasCriterion || editing;
 
   if (!selectedSegment && !hasCriterion) {
-    byId('hint').textContent = 'Hãy chọn một đoạn ở cột bên trái và chọn tiêu chí rubric.';
+    byId('hint').textContent = 'Hãy chọn một phần trong bài mẫu và một tiêu chí cần kiểm tra.';
   } else if (!selectedSegment) {
-    byId('hint').textContent = 'Đã chọn tiêu chí. Hãy bấm chọn Đoạn 1 hoặc Đoạn 2 ở cột bên trái.';
+    byId('hint').textContent = 'Đã chọn tiêu chí. Hãy chọn Phần 1 hoặc Phần 2 trong bài mẫu.';
   } else if (!hasCriterion) {
-    byId('hint').textContent = 'Đã chọn đoạn. Hãy chọn tiêu chí rubric bên trên rồi bấm Đối chiếu.';
+    byId('hint').textContent = 'Đã chọn một phần. Hãy chọn tiêu chí ở trên rồi bấm “Kiểm tra phần này”.';
   } else {
-    const segName = isHyp ? 'Đoạn 1 (Giả thuyết)' : 'Đoạn 2 (Kết quả kiểm thử)';
-    byId('hint').textContent = `Sẵn sàng đối chiếu ${segName} với tiêu chí đã chọn.`;
+    const segName = isHyp ? 'Phần 1 (Dự đoán)' : 'Phần 2 (Kết quả thử)';
+    byId('hint').textContent = `Sẵn sàng kiểm tra ${segName}.`;
   }
 
   byId('inspector').hidden = !inspectedSegment;
@@ -177,24 +158,24 @@ function render() {
   const noticeBox = byId('finding-notice');
 
   if (inspectedSegment === 'hypothesis') {
-    byId('inspected-label').textContent = 'Đoạn 1 · Giả thuyết';
+    byId('inspected-label').textContent = 'Phần 1 · Dự đoán';
     byId('inspected-evidence').textContent = fixture.condition;
     okBox.hidden = false;
-    okBox.textContent = 'Đáp ứng vế phản biện: Câu này nêu rõ điều kiện có thể bác bỏ giả thuyết.';
+    okBox.textContent = 'Phần này đã nói rõ khi nào dự đoán sẽ sai.';
     noticeBox.hidden = false;
-    noticeBox.textContent = 'Chưa thấy bằng chứng kiểm thử cụ thể trong đoạn đã chọn. AI không tự quét các đoạn khác trong bài.';
+    noticeBox.textContent = 'Phần này chưa có số liệu thử nghiệm. AI chưa kiểm tra các phần khác trong bài.';
   } else if (inspectedSegment === 'original') {
-    byId('inspected-label').textContent = 'Đoạn 2 · Kết quả kiểm thử';
+    byId('inspected-label').textContent = 'Phần 2 · Kết quả thử';
     if (current === fixture.original) {
-      byId('inspected-evidence').textContent = 'Phiên bản có bộ nhớ đệm có vẻ hiển thị danh sách nhanh hơn.';
+      byId('inspected-evidence').textContent = 'Bản có lưu tạm dữ liệu có vẻ hiển thị nhanh hơn.';
       okBox.hidden = true;
       noticeBox.hidden = false;
-      noticeBox.textContent = 'Chưa thấy bằng chứng kiểm thử cụ thể trong đoạn đã chọn (thiếu số lượt thử và thời gian tải của từng phiên bản).';
+      noticeBox.textContent = 'Bài chưa ghi số lần thử hay thời gian tải của mỗi phiên bản, nên chưa biết bản nào thật sự nhanh hơn.';
     } else {
       byId('inspected-evidence').textContent = current;
       okBox.hidden = true;
       noticeBox.hidden = false;
-      noticeBox.textContent = 'Đoạn văn đã được chỉnh sửa. Hãy tự đối chiếu xem nội dung mới đã nêu số liệu kiểm thử cụ thể hoặc làm rõ phần còn thiếu chưa.';
+      noticeBox.textContent = 'Bạn đã sửa phần này. Hãy kiểm tra xem bản sửa đã bổ sung số liệu thật hoặc giải thích rõ điều còn thiếu chưa.';
     }
   }
 
@@ -258,7 +239,7 @@ byId('editor').onsubmit = event => {
   event.preventDefault();
   const value = byId('revision').value.trim();
   if (!value) {
-    byId('status').textContent = 'Hãy nhập nội dung cho đoạn kết quả kiểm thử.';
+    byId('status').textContent = 'Hãy nhập nội dung cho phần kết quả thử.';
     byId('revision').focus();
     return;
   }
@@ -266,7 +247,7 @@ byId('editor').onsubmit = event => {
   current = value;
   editing = false;
   render();
-  byId('status').textContent = 'Đã lưu đoạn bạn tự sửa.';
+  byId('status').textContent = 'Đã lưu phần bạn sửa.';
   byId('edit').focus();
 };
 
@@ -274,7 +255,7 @@ byId('undo').onclick = () => {
   if (!history.length) return;
   current = history.pop();
   render();
-  byId('status').textContent = 'Đã khôi phục nội dung trước lần sửa vừa rồi.';
+  byId('status').textContent = 'Đã khôi phục nội dung trước lần sửa.';
   byId('edit').focus();
 };
 
@@ -299,8 +280,8 @@ function finish(keepOriginal) {
   byId('keep').disabled = true;
   byId('confirm').disabled = true;
   byId('outcome').textContent = keepOriginal
-    ? 'Đã hoàn tất rà soát và giữ bài gốc.'
-    : 'Đã hoàn tất rà soát và giữ bản sửa của bạn.';
+    ? 'Đã xong. Bạn đang giữ nội dung ban đầu.'
+    : 'Đã xong. Bạn đang giữ phần mình đã sửa.';
   byId('status').textContent = '';
   render();
   byId('back').focus();

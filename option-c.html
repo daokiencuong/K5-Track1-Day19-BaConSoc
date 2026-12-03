@@ -3,159 +3,139 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Option C · Pre-flight Audit Agent: AI quét trước, người dùng kiểm duyệt</title>
+<title>Option C · Quét và kiểm tra bài</title>
 <style>
-:root{font-family:system-ui,sans-serif;color:#172536;background:#f3f6fa;line-height:1.55}
-*{box-sizing:border-box} body{margin:0} header{background:white;border-bottom:1px solid #dce3ec}
-.bar,main{max-width:1080px;margin:auto;padding:1rem 1.5rem}
-.bar,.actions{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
-.bar{justify-content:space-between} main{padding-top:2rem}
-h1,h2,h3,p{margin:0 0 .85rem} h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.2} h2{font-size:1.25rem} h3{font-size:1rem}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.3rem 0}
-.card{background:white;border:1px solid #dce3ec;border-radius:14px;padding:1.25rem;min-width:0}
-.muted,.eyebrow{color:#4e6074}.eyebrow{font-size:.85rem;font-weight:650}
-button{font:inherit;font-weight:650;border:1px solid #acbbcd;border-radius:8px;padding:.5rem .8rem;background:#fff;color:inherit;cursor:pointer}
-button:hover{background:#e8effa}.primary{background:#174483;color:#fff;border-color:#174483}.primary:hover{background:#123467}
-button:disabled{opacity:.55;cursor:not-allowed}
-button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #3976cf;outline-offset:3px}
-blockquote,.draft,.notice,.ok-box{margin:.5rem 0 1rem;padding:.7rem .85rem;background:#eef4fc;border-left:3px solid #6c94cb}
-.notice{background:#fff5dc;border-color:#b57900}
-.ok-box{background:#eaf7ef;border-color:#1f7a45}
-.audit-item{border:1px solid #dce3ec;border-radius:12px;padding:1rem;margin-bottom:1rem;background:#fff}
-.audit-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin-bottom:.65rem}
-.badge{display:inline-block;font-size:.78rem;font-weight:700;padding:.2rem .55rem;border-radius:999px;background:#eef4fc;color:#174483}
-.badge.warn{background:#fff0cc;color:#7a5100}
-.badge.ok{background:#dff4e6;color:#175e34}
-.badge.muted-b{background:#e7ecf2;color:#3d4d5e}
-.diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:.75rem 0}
-.diff-box{padding:.75rem;border-radius:8px;border:1px solid #dce3ec;background:#f8fafd}
-.diff-box.proposed{background:#eef4fc;border-color:#9db7db}
-.diff-label{font-size:.8rem;font-weight:700;color:#4e6074;margin-bottom:.35rem;display:block}
-textarea{width:100%;font:inherit;padding:.6rem;border:1px solid #8191a5;border-radius:6px;resize:vertical}
-summary{cursor:pointer;font-weight:650} details{margin:.85rem 0}.content{white-space:pre-wrap;overflow-wrap:anywhere}
-#status,#outcome{margin:.7rem 0;color:#28476a;font-weight:500}.actions{margin-top:1rem}
-@media(max-width:720px){.grid,.diff-grid{grid-template-columns:1fr}}
+:root{font-family:Inter,"Segoe UI",system-ui,sans-serif;color:#172536;background:#f4f6f3;line-height:1.65;font-synthesis:none;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#e9f2ef 0,transparent 34rem),#f4f6f3}header{background:rgba(255,255,255,.92);border-bottom:1px solid #dce5e1;box-shadow:0 3px 14px #173a3010}
+.bar,main{max-width:1160px;margin:auto;padding:1rem 1.5rem}.bar,.actions{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}.bar{justify-content:space-between}.brand,.brand-copy,.header-actions{display:flex;align-items:center}.brand{gap:.7rem;min-width:0}.brand-mark{display:grid;place-items:center;width:2.45rem;height:2.45rem;border-radius:11px;background:#17675c;color:white;font-size:.8rem;font-weight:850;letter-spacing:-.04em}.brand-copy{align-items:flex-start;flex-direction:column;line-height:1.15}.brand-copy strong{font-size:.92rem;color:#173e39}.brand-copy small{font-size:.72rem;color:#73827d;margin-top:.22rem}.option-tag{margin-left:.45rem;padding:.3rem .6rem;border:1px solid #d6e4de;border-radius:999px;color:#17675c;background:#f3f8f5;font-size:.68rem;font-weight:800;letter-spacing:.06em}.header-actions{gap:.7rem}.demo-chip{display:inline-flex;align-items:center;gap:.4rem;color:#596e66;font-size:.75rem;font-weight:700}.demo-chip:before{content:"";width:.45rem;height:.45rem;border-radius:50%;background:#d49a2a;box-shadow:0 0 0 3px #d49a2a20}main{padding-top:clamp(1.6rem,4vw,3.25rem);padding-bottom:4rem}
+h1,h2,h3,p{margin:0 0 .85rem}h1{font-size:clamp(2rem,4vw,3rem);line-height:1.12;letter-spacing:-.035em;max-width:20ch;color:#152d2b}h2{font-size:1.2rem;line-height:1.3;letter-spacing:-.015em}h3{font-size:.94rem;line-height:1.35;color:#425653;margin-top:1.35rem}.eyebrow{display:inline-flex;align-items:center;gap:.45rem;color:#17675c;font-size:.76rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;margin-bottom:.8rem}.eyebrow:before{content:"";width:1.25rem;height:2px;border-radius:2px;background:#32a18a}
+#context>p:not(.eyebrow){max-width:68ch;color:#53635f;font-size:1.05rem}.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:1rem;margin:1.5rem 0}.card{background:#fff;border:1px solid #dce5e1;border-radius:18px;padding:clamp(1.1rem,2.5vw,1.6rem);min-width:0;box-shadow:0 8px 24px #243d3310}.card>h2:first-child{display:flex;align-items:center;gap:.55rem}.muted{color:#667772}.card .muted:first-of-type{font-size:.87rem}.card p,blockquote{overflow-wrap:anywhere}
+button{font:inherit;font-size:.92rem;font-weight:700;border:1px solid #b8c8c1;border-radius:10px;padding:.68rem .95rem;background:#fff;color:#183b35;cursor:pointer;transition:background .16s,border-color .16s,transform .16s,box-shadow .16s}button:hover{background:#edf5f1;border-color:#83a99b}button:active{transform:translateY(1px)}.primary{background:#17675c;color:#fff;border-color:#17675c;box-shadow:0 5px 12px #17675c25}.primary:hover{background:#11564d;border-color:#11564d}button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #54a99b;outline-offset:3px}
+blockquote,.draft,.notice,.ok-box{margin:.55rem 0 1rem;padding:.9rem 1rem;background:#eff5f8;border:1px solid #dce9ed;border-left:4px solid #5b94a3;border-radius:0 12px 12px 0}.notice{background:#fff7e5;border-color:#f1dfb8;border-left-color:#c58a1b}.ok-box{background:#eaf6ef;border-color:#d4eadb;border-left-color:#248355}
+.audit-item{border:1px solid #e0e8e4;border-radius:14px;padding:1.1rem;margin-bottom:1rem;background:#fff}.audit-head{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap;margin-bottom:.75rem}.badge{display:inline-block;font-size:.76rem;font-weight:800;padding:.28rem .65rem;border-radius:999px;background:#eaf1f7;color:#28516a}.badge.warn{background:#fff1cf;color:#775108}.badge.ok{background:#e5f4e9;color:#21613d}.badge.muted-b{background:#edf0ef;color:#4c5d58}
+.diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.9rem 0}.diff-box{padding:.9rem;border-radius:12px;border:1px solid #dce5e1;background:#f8faf8;min-width:0}.diff-box.proposed{background:#f1f7f4;border-color:#bcd7ca}.diff-label{font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#536b62;margin-bottom:.5rem;display:block}textarea{width:100%;font:inherit;padding:.72rem .8rem;border:1px solid #b9c9c3;border-radius:10px;resize:vertical}summary{cursor:pointer;font-weight:700;color:#17675c}details{margin:.9rem 0}.content{white-space:pre-wrap;overflow-wrap:anywhere}#status,#outcome{margin:.8rem 0;color:#245d53;font-weight:600}.actions{margin-top:1rem}
+@media(max-width:720px){.grid,.diff-grid{grid-template-columns:1fr}.bar,main{padding-left:1rem;padding-right:1rem}.brand{flex-wrap:wrap}.option-tag{margin-left:0}.demo-chip{display:none}.header-actions button{padding:.58rem .7rem}h1{max-width:18ch}.card{border-radius:15px}}
 </style>
 </head>
 <body>
-<header><div class="bar"><strong>Option C · Pre-flight Audit Agent</strong><button id="reset" type="button">Bắt đầu lại</button></div></header>
+<header><div class="bar"><div class="brand"><span class="brand-mark" aria-hidden="true">BS</span><span class="brand-copy"><strong>BaConSoc</strong><small>AI Tutor · Day 19</small></span><span class="option-tag">C · QUÉT VÀ KIỂM TRA</span></div><div class="header-actions"><span class="demo-chip">Bản mô phỏng · dữ liệu minh họa</span><button id="reset" type="button">Làm lại từ đầu</button></div></div></header>
 <main>
 <!-- OPTION C · Bối cảnh. Kỳ vọng: đọc bài mẫu, hiểu tiêu chí, bấm Bắt đầu để AI tự động quét trước. -->
 <section id="context">
 <p class="eyebrow">Bối cảnh</p>
-<h1>Rà soát báo cáo trước khi nộp</h1>
-<p>Bạn còn khoảng 3 tiếng để nộp bài lab lập trình. Báo cáo đã có bản nháp và bạn muốn biết phần nào đã đáp ứng tiêu chí bên dưới.</p>
+<h1>Kiểm tra bài trước khi nộp</h1>
+<p>Bạn còn khoảng 3 tiếng trước hạn nộp bài lab. Bản nháp đã xong, nhưng bạn chưa chắc phần giải thích kết quả đã đủ rõ chưa. Hãy xem thử AI có thể giúp bạn kiểm tra bài như thế nào.</p>
 <div class="grid">
-<article class="card"><h2>Báo cáo kiểm thử</h2><p class="muted">Dữ liệu tổng hợp để thử prototype</p><h3>Giả thuyết</h3><p data-fixture="hypothesis"></p><h3>Kết quả kiểm thử</h3><p data-fixture="original"></p></article>
-<aside class="card"><h2>Tiêu chí rubric</h2><p data-fixture="rubric"></p><h3>Nhiệm vụ</h3><p data-fixture="task"></p></aside>
+<article class="card"><h2>Bản nháp báo cáo</h2><p class="muted">Bài mẫu để dùng thử; đây không phải kết quả nghiên cứu thật.</p><h3>Dự đoán</h3><p data-fixture="hypothesis"></p><h3>Kết quả thử</h3><p data-fixture="original"></p></article>
+<aside class="card"><h2>Tiêu chí đánh giá</h2><p data-fixture="rubric"></p><h3>Bạn cần làm gì?</h3><p data-fixture="task"></p></aside>
 </div>
-<button class="primary" id="start">Bắt đầu quét bài</button>
+<button class="primary" id="start">Kiểm tra toàn bộ bài mẫu</button>
 </section>
 
 <!-- OPTION C · Tương tác. Cơ chế: AI quét trước toàn bài khi mở, phân loại mục đạt / mục cần sửa kèm bản xem trước (Bản gốc vs Bản đề xuất). Người dùng duyệt từng mục, không có nút "Chấp thuận tất cả". -->
 <section id="workspace" hidden>
-<p class="eyebrow">Kết quả quét bài · Kiểm duyệt từng mục</p>
-<h1>Kiểm duyệt đề xuất trước khi nộp</h1>
+<p class="eyebrow">Kết quả kiểm tra · Xem từng phần</p>
+<h1>Xem lại từng gợi ý trước khi dùng</h1>
 <p data-fixture="task"></p>
-<p class="notice"><strong>Nguyên tắc kiểm soát:</strong> AI mô phỏng đã quét toàn bộ bài theo tiêu chí rubric. Mọi thay đổi đều ở dạng <strong>bản xem trước</strong> — bạn tự chọn chấp nhận hoặc bỏ qua từng mục. AI không tự sửa bài gốc và <strong>tuyệt đối không tự nộp bài</strong>.</p>
+<p class="notice"><strong>Bạn luôn quyết định:</strong> AI kiểm tra bài mẫu và đưa ra gợi ý. Bạn có thể dùng, bỏ qua hoặc tự sửa từng gợi ý. Nội dung ban đầu vẫn được giữ cho đến khi bạn xác nhận lựa chọn.</p>
 
 <div id="scanning-state" class="card" hidden>
-<p><strong>Đang quét báo cáo theo rubric...</strong></p>
-<p class="muted">Đang đối chiếu phần Giả thuyết và Kết quả kiểm thử.</p>
+<p><strong>Đang kiểm tra bài mẫu...</strong></p>
+<p class="muted">Đang xem phần Dự đoán và Kết quả thử.</p>
 </div>
 
 <div id="audit-workspace">
 <section class="card" style="margin-bottom:1rem">
-<h2>Kết quả quét bài (2 mục)</h2>
+<h2>Tìm thấy 2 phần cần xem</h2>
 
 <div class="audit-item">
 <div class="audit-head">
-<strong>Mục 1 · Vế “Giả thuyết có tính phản biện”</strong>
-<span class="badge ok">Đạt · Không cần sửa</span>
+<strong>Phần 1 · Dự đoán có nói khi nào sẽ sai</strong>
+<span class="badge ok">Đã nêu rõ</span>
 </div>
-<p class="muted">Đoạn liên quan (Giả thuyết): “<span data-fixture="condition"></span>”</p>
-<p class="ok-box">Bài làm đã nêu rõ điều kiện bác bỏ giả thuyết. Không có đề xuất thay đổi cho mục này.</p>
+<p class="muted">Trong bài mẫu: “<span data-fixture="condition"></span>”</p>
+<p class="ok-box">Phần này đã giải thích rõ điều gì sẽ cho thấy dự đoán không đúng. Bạn không cần sửa phần này.</p>
 </div>
 
 <div class="audit-item" id="audit-item-2">
 <div class="audit-head">
-<strong>Mục 2 · Vế “Có dẫn chứng kiểm thử cụ thể”</strong>
-<span class="badge warn" id="item2-badge">Cần kiểm duyệt</span>
+<strong>Phần 2 · Có số liệu từ lần thử</strong>
+<span class="badge warn" id="item2-badge">Bạn chưa xem</span>
 </div>
-<p><strong>Phát hiện thiếu minh chứng kiểm thử:</strong> Đoạn kết quả chỉ mô tả cảm nhận chung (“có vẻ hiển thị danh sách nhanh hơn”), chưa ghi số lượt thử và thời gian tải của từng phiên bản.</p>
+<p><strong>Chưa có số liệu để so sánh.</strong> Bài chỉ nói bản có lưu sẵn dữ liệu “có vẻ” nhanh hơn. Bài chưa ghi số lần thử hoặc thời gian tải của mỗi phiên bản, nên chưa biết bản nào thật sự nhanh hơn.</p>
 
 <div class="diff-grid">
 <div class="diff-box">
-<span class="diff-label">Bản gốc trong bài</span>
+<span class="diff-label">Nội dung hiện tại</span>
 <p class="content" data-fixture="original"></p>
 </div>
 <div class="diff-box proposed">
-<span class="diff-label">Bản đề xuất của AI</span>
+<span class="diff-label">Gợi ý của AI</span>
 <p class="content" data-fixture="proposal"></p>
 </div>
 </div>
-<p class="muted">Bản đề xuất chỉ diễn đạt rõ phần còn thiếu để tránh kết luận vội, không tự bịa số liệu đo đạc.</p>
+<p class="muted">Gợi ý này chỉ nói rõ điều còn thiếu, không tự tạo số liệu. Nếu đã đo, bạn có thể tự thêm số liệu thật.</p>
 
 <form id="editor" hidden>
-<label for="revision"><strong>Tự chỉnh sửa đoạn kết quả kiểm thử</strong></label>
+<label for="revision"><strong>Tự sửa phần kết quả thử</strong></label>
 <textarea id="revision" rows="5" required></textarea>
 <div class="actions">
-<button class="primary" type="submit">Lưu bản tự sửa</button>
-<button type="button" id="cancel">Hủy sửa</button>
+<button class="primary" type="submit">Lưu phần đã sửa</button>
+<button type="button" id="cancel">Hủy</button>
 </div>
 </form>
 
 <div class="actions" id="item2-actions">
-<button type="button" id="accept-item">Chấp nhận mục này</button>
-<button type="button" id="skip-item">Bỏ qua mục này</button>
-<button type="button" id="edit-item">Tự sửa mục này</button>
+<button type="button" id="accept-item">Dùng gợi ý này</button>
+<button type="button" id="skip-item">Bỏ qua gợi ý</button>
+<button type="button" id="edit-item">Tự sửa phần này</button>
 </div>
 </div>
 </section>
 
 <section class="card" style="margin-bottom:1rem">
 <div class="audit-head">
-<h2>Bản xem trước bài hiện tại</h2>
-<span class="badge muted-b" id="draft-badge">Đang giữ bản gốc</span>
+<h2>Bài của bạn sau khi sửa</h2>
+<span class="badge muted-b" id="draft-badge">Chưa thay đổi</span>
 </div>
-<h3>Giả thuyết</h3>
+<h3>Dự đoán</h3>
 <p data-fixture="hypothesis"></p>
-<h3>Kết quả kiểm thử</h3>
+<h3>Kết quả thử</h3>
 <p class="content" id="current"></p>
 <p id="status" role="status"></p>
 </section>
 
 <div class="actions">
-<button type="button" id="restore-original" hidden>Khôi phục bản gốc</button>
-<button type="button" class="primary" id="review">Hoàn tất rà soát</button>
+<button type="button" id="restore-original" hidden>Hủy mọi thay đổi</button>
+<button type="button" class="primary" id="review">Xem lại nội dung</button>
 </div>
 </div>
 </section>
 
 <!-- OPTION C · Kết quả. Kỳ vọng: xem lại bản cuối cùng, đối chiếu với bản gốc, xác nhận hoặc quay lại. -->
 <section id="result" hidden>
-<p class="eyebrow">Quyết định</p>
-<h1>Xem lại trước khi hoàn tất</h1>
+<p class="eyebrow">Xác nhận lựa chọn</p>
+<h1>Bạn muốn giữ phiên bản nào?</h1>
 <div class="grid">
 <article class="card">
-<h2>Đoạn kết quả kiểm thử</h2>
+<h2>Phần kết quả thử hiện tại</h2>
 <p class="content" id="final-text"></p>
-<details><summary>Đối chiếu đoạn gốc</summary><p data-fixture="original"></p></details>
+<details><summary>Xem nội dung ban đầu</summary><p data-fixture="original"></p></details>
 </article>
 <aside class="card">
-<h2>Tiêu chí rubric</h2>
+<h2>Tiêu chí đánh giá</h2>
 <p data-fixture="rubric"></p>
-<h3>Điều kiện bác bỏ trong bài gốc</h3>
+<h3>Khi nào dự đoán này sai?</h3>
 <blockquote data-fixture="condition"></blockquote>
-<h3>Kết quả kiểm thử trong bài gốc</h3>
+<h3>Bài mẫu ghi nhận gì?</h3>
 <blockquote data-fixture="original"></blockquote>
-<p class="notice">Bản mẫu gốc chưa có số liệu kiểm thử cụ thể. Hãy kiểm tra nội dung bạn muốn giữ trong bài.</p>
+<p class="notice">Bài mẫu chưa có số lần thử hay thời gian tải cụ thể. Hãy giữ lại nội dung bạn cho là đúng.</p>
 </aside>
 </div>
 <div class="actions">
-<button id="back" type="button">Quay lại rà soát</button>
-<button id="keep" type="button">Giữ bài gốc</button>
-<button class="primary" id="confirm" type="button">Xác nhận bản sửa</button>
+<button id="back" type="button">Quay lại kiểm tra</button>
+<button id="keep" type="button">Giữ nội dung ban đầu</button>
+<button class="primary" id="confirm" type="button">Giữ phần tôi đã sửa</button>
 </div>
 <p id="outcome" role="status"></p>
 </section>
@@ -163,13 +143,13 @@ summary{cursor:pointer;font-weight:650} details{margin:.85rem 0}.content{white-s
 
 <script>
 const fixture = {
-  hypothesis: 'Nếu thêm bộ nhớ đệm cho danh sách bài tập, thời gian tải ở lượt mở lại sẽ giảm so với bản chưa có bộ nhớ đệm. Giả thuyết bị bác bỏ nếu thời gian tải ở lượt mở lại bằng hoặc cao hơn bản đối chứng.',
-  original: 'Nhóm mở lại màn hình danh sách bài tập trên cả hai phiên bản. Phiên bản có bộ nhớ đệm có vẻ hiển thị danh sách nhanh hơn.',
+  hypothesis: 'Dự đoán: Nếu ứng dụng lưu tạm danh sách bài tập, lần mở sau sẽ nhanh hơn. Dự đoán này sai nếu danh sách đã lưu tạm không mở nhanh hơn danh sách chưa lưu tạm.',
+  original: 'Nhóm đã mở danh sách bài tập trên cả hai phiên bản. Bản có lưu tạm dữ liệu có vẻ hiển thị nhanh hơn.',
   rubric: 'Giả thuyết có tính phản biện và có dẫn chứng kiểm thử cụ thể.',
-  task: 'Kiểm tra bài mẫu theo tiêu chí này và quyết định sửa hay giữ nguyên nội dung bài.',
-  proposal: 'Nhóm mở lại màn hình danh sách bài tập trên cả hai phiên bản và quan sát thấy bản có bộ nhớ đệm có vẻ tải nhanh hơn. Báo cáo hiện chưa ghi số lượt thử và thời gian tải của từng phiên bản, nên chưa thể kết luận giả thuyết được ủng hộ.'
+  task: 'Hãy kiểm tra xem bài mẫu đã giải thích dự đoán và ghi đủ kết quả thử chưa. Sau đó chọn giữ nguyên hoặc tự sửa.',
+  proposal: 'Nhóm đã thử mở danh sách trên cả hai phiên bản. Bản có lưu tạm dữ liệu có vẻ nhanh hơn. Bài chưa ghi số lần thử hay thời gian tải của mỗi phiên bản, nên chưa thể xác nhận dự đoán.',
+  condition: 'Dự đoán này sai nếu danh sách đã lưu tạm không mở nhanh hơn danh sách chưa lưu tạm.'
 };
-fixture.condition = fixture.hypothesis.slice(fixture.hypothesis.indexOf('Giả thuyết bị bác bỏ'));
 
 const byId = id => document.getElementById(id);
 for (const node of document.querySelectorAll('[data-fixture]')) {
@@ -198,26 +178,26 @@ function render() {
   const badge = byId('item2-badge');
   badge.className = 'badge';
   if (item2State === 'pending') {
-    badge.textContent = 'Cần kiểm duyệt';
+    badge.textContent = 'Chưa xem gợi ý';
     badge.classList.add('warn');
   } else if (item2State === 'accepted') {
-    badge.textContent = 'Đã chấp nhận đề xuất';
+    badge.textContent = 'Đã dùng gợi ý';
     badge.classList.add('ok');
   } else if (item2State === 'edited') {
-    badge.textContent = 'Đã tự sửa';
+    badge.textContent = 'Đã tự sửa phần này';
     badge.classList.add('ok');
   } else {
-    badge.textContent = 'Đã bỏ qua đề xuất';
+    badge.textContent = 'Đã bỏ qua gợi ý';
     badge.classList.add('muted-b');
   }
 
   const draftBadge = byId('draft-badge');
   draftBadge.className = 'badge';
   if (changed) {
-    draftBadge.textContent = 'Đã cập nhật theo rà soát';
+    draftBadge.textContent = 'Bạn đã thay đổi nội dung';
     draftBadge.classList.add('ok');
   } else {
-    draftBadge.textContent = 'Đang giữ bản gốc';
+    draftBadge.textContent = 'Chưa thay đổi';
     draftBadge.classList.add('muted-b');
   }
 
@@ -243,14 +223,14 @@ byId('start').onclick = () => {
 byId('accept-item').onclick = () => {
   current = fixture.proposal;
   item2State = 'accepted';
-  byId('status').textContent = 'Đã chấp nhận đề xuất cho Mục 2 và cập nhật bản xem trước.';
+  byId('status').textContent = 'Đã dùng gợi ý. Nội dung mới đang hiện ở phần xem trước bên dưới.';
   render();
 };
 
 byId('skip-item').onclick = () => {
   current = fixture.original;
   item2State = 'skipped';
-  byId('status').textContent = 'Đã bỏ qua đề xuất cho Mục 2. Bài làm giữ nguyên bản gốc.';
+  byId('status').textContent = 'Đã bỏ qua gợi ý. Nội dung ban đầu vẫn được giữ.';
   render();
 };
 
@@ -272,7 +252,7 @@ byId('editor').onsubmit = event => {
   event.preventDefault();
   const value = byId('revision').value.trim();
   if (!value) {
-    byId('status').textContent = 'Hãy nhập nội dung cho đoạn kết quả kiểm thử.';
+    byId('status').textContent = 'Hãy nhập nội dung cho phần kết quả thử.';
     byId('revision').focus();
     return;
   }
@@ -280,7 +260,7 @@ byId('editor').onsubmit = event => {
   item2State = 'edited';
   editing = false;
   render();
-  byId('status').textContent = 'Đã lưu bản tự sửa cho Mục 2.';
+  byId('status').textContent = 'Đã lưu phần bạn tự sửa.';
   byId('edit-item').focus();
 };
 
@@ -288,7 +268,7 @@ byId('restore-original').onclick = () => {
   current = fixture.original;
   item2State = 'pending';
   editing = false;
-  byId('status').textContent = 'Đã khôi phục toàn bộ bài về bản gốc.';
+  byId('status').textContent = 'Đã hủy thay đổi. Bài đã trở về nội dung ban đầu.';
   render();
 };
 
@@ -313,8 +293,8 @@ function finish(keepOriginal) {
   byId('keep').disabled = true;
   byId('confirm').disabled = true;
   byId('outcome').textContent = keepOriginal
-    ? 'Đã hoàn tất rà soát và giữ bài gốc.'
-    : 'Đã hoàn tất rà soát và giữ bản sửa của bạn.';
+    ? 'Đã xong. Bạn đang giữ nội dung ban đầu.'
+    : 'Đã xong. Bạn đang giữ phần mình đã sửa.';
   byId('status').textContent = '';
   render();
   byId('back').focus();
