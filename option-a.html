@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option A · Kiểm tra từng đoạn theo rubric</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#172536;background:#f3f6fa;line-height:1.55}
+*{box-sizing:border-box} body{margin:0} header{background:white;border-bottom:1px solid #dce3ec}
+.bar,main{max-width:1080px;margin:auto;padding:1rem 1.5rem}
+.bar,.actions{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+.bar{justify-content:space-between} main{padding-top:2rem}
+h1,h2,h3,p{margin:0 0 .85rem} h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.2} h2{font-size:1.25rem} h3{font-size:1rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.3rem 0}
+.card{background:white;border:1px solid #dce3ec;border-radius:14px;padding:1.25rem;min-width:0}
+.muted,.eyebrow{color:#4e6074}.eyebrow{font-size:.85rem;font-weight:650}
+button{font:inherit;font-weight:650;border:1px solid #acbbcd;border-radius:8px;padding:.5rem .8rem;background:#fff;color:inherit;cursor:pointer}
+button:hover{background:#e8effa}.primary{background:#174483;color:#fff;border-color:#174483}.primary:hover{background:#123467}
+button:disabled{opacity:.55;cursor:not-allowed}
+button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #3976cf;outline-offset:3px}
+.segment{display:block;width:100%;text-align:left;padding:.8rem .95rem;margin-bottom:.85rem;border:1px solid #dce3ec;border-radius:10px;background:#f8fafd;font-weight:400}
+.segment:hover{background:#eef4fc;border-color:#9db7db}
+.segment[aria-pressed=true]{background:#fff6d6;border:2px solid #b57900}
+.segment-title{display:block;font-size:.85rem;font-weight:700;color:#28476a;margin-bottom:.25rem}
+blockquote,.notice,.ok-box{margin:.5rem 0 1rem;padding:.7rem .85rem;background:#eef4fc;border-left:3px solid #6c94cb}
+.notice{background:#fff5dc;border-color:#b57900}
+.ok-box{background:#eaf7ef;border-color:#1f7a45}
+label{display:block;margin-bottom:.35rem;font-weight:650}
+select,textarea{width:100%;font:inherit;padding:.55rem .6rem;border:1px solid #8191a5;border-radius:6px;background:#fff}
+textarea{resize:vertical}
+.field{margin-bottom:1rem}
+.inspector{margin-top:1.2rem;padding-top:1rem;border-top:1px solid #dce3ec}
+summary{cursor:pointer;font-weight:650} details{margin:.85rem 0}.content{white-space:pre-wrap;overflow-wrap:anywhere}
+#status,#outcome{margin:.7rem 0;color:#28476a}.actions{margin-top:1rem}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="bar"><strong>Kiểm tra từng đoạn theo rubric</strong><button id="reset" type="button">Bắt đầu lại</button></div></header>
+<main>
+<!-- OPTION A · Bối cảnh. Kỳ vọng: đọc bài, hiểu mục tiêu, tự bắt đầu. Quan sát: người thử đọc bài hay rubric trước, có dừng lại vì chưa hiểu nhiệm vụ không. -->
+<section id="context">
+<p class="eyebrow">Bối cảnh</p>
+<h1>Rà soát báo cáo trước khi nộp</h1>
+<p>Bạn còn khoảng 3 tiếng để nộp bài lab lập trình. Báo cáo đã có bản nháp và bạn muốn biết phần nào đã đáp ứng tiêu chí bên dưới.</p>
+<div class="grid">
+<article class="card"><h2>Báo cáo kiểm thử</h2><p class="muted">Dữ liệu tổng hợp để thử prototype</p><h3>Giả thuyết</h3><p data-fixture="hypothesis"></p><h3>Kết quả kiểm thử</h3><p data-fixture="original"></p></article>
+<aside class="card"><h2>Tiêu chí rubric</h2><p data-fixture="rubric"></p><h3>Nhiệm vụ</h3><p data-fixture="task"></p></aside>
+</div>
+<button class="primary" id="start" type="button">Bắt đầu</button>
+</section>
+
+<!-- OPTION A · Tương tác. Kỳ vọng: người dùng tự chọn đoạn nghi vấn, chọn tiêu chí và bấm Đối chiếu; AI chỉ trích dẫn rubric và chỉ ra bằng chứng/điểm thiếu, không gợi ý câu sửa và không tự quét toàn bài. Quan sát: người thử có biết nên chọn đoạn nào và có nhận ra giới hạn của việc chỉ kiểm tra một phần không. -->
+<section id="workspace" hidden>
+<p class="eyebrow">Rà soát</p>
+<h1>Kiểm tra đoạn đã chọn</h1>
+<p data-fixture="task"></p>
+<p class="muted">AI mô phỏng chỉ đối chiếu <strong>đoạn bạn chọn</strong> với tiêu chí được chọn. AI không tự quét phần còn lại của bài, không gợi ý câu sửa, không chạy code và không xác định điểm giảng viên sẽ chấm.</p>
+<div class="grid">
+<article class="card">
+<h2>Báo cáo kiểm thử</h2>
+<p class="muted">Chọn một đoạn để gọi AI đối chiếu:</p>
+<button type="button" class="segment" id="seg-hypothesis" aria-pressed="false">
+<span class="segment-title">Đoạn 1 · Giả thuyết</span>
+<span id="text-hypothesis" class="content"></span>
+</button>
+<button type="button" class="segment" id="seg-original" aria-pressed="false">
+<span class="segment-title">Đoạn 2 · Kết quả kiểm thử</span>
+<span id="text-current" class="content"></span>
+</button>
+<details id="original-view" hidden><summary>Xem đoạn gốc</summary><p data-fixture="original"></p></details>
+<form id="editor" hidden>
+<label for="revision">Sửa đoạn kết quả kiểm thử</label>
+<textarea id="revision" rows="6" required></textarea>
+<div class="actions"><button class="primary" type="submit">Lưu bản sửa</button><button type="button" id="cancel">Hủy sửa</button></div>
+</form>
+<div class="actions"><button id="edit" type="button">Tự sửa đoạn kết quả</button><button id="undo" type="button" hidden>Hoàn tác lần sửa vừa rồi</button></div>
+<p id="status" role="status"></p>
+</article>
+
+<aside class="card">
+<h2>Công cụ đối chiếu</h2>
+<div class="field">
+<label for="criterion">Tiêu chí rubric</label>
+<select id="criterion">
+<option value="">-- Chọn tiêu chí để đối chiếu --</option>
+<option value="rubric" data-fixture="rubric"></option>
+</select>
+</div>
+<p class="muted" id="hint">Hãy chọn một đoạn ở cột bên trái và chọn tiêu chí rubric.</p>
+<div class="actions"><button class="primary" id="inspect" type="button" disabled>Đối chiếu</button></div>
+
+<div id="inspector" class="inspector" hidden>
+<h3 id="inspector-title" tabindex="-1">Kết quả đối chiếu</h3>
+<p><strong>Đoạn đang xem:</strong> <span id="inspected-label"></span></p>
+<p><strong>Rubric liên quan:</strong></p>
+<blockquote data-fixture="rubric"></blockquote>
+<p><strong>Bằng chứng trong đoạn:</strong></p>
+<blockquote id="inspected-evidence"></blockquote>
+<p id="finding-ok" class="ok-box" hidden></p>
+<p id="finding-notice" class="notice" hidden></p>
+<p class="muted">AI không đề xuất câu sửa. Bạn tự quyết định có chỉnh sửa đoạn văn ở cột bên trái hay giữ nguyên.</p>
+<div class="actions"><button type="button" id="close-inspector">Đóng</button><button type="button" id="pick-other">Chọn đoạn khác</button></div>
+</div>
+</aside>
+</div>
+<button class="primary" id="review" type="button">Xem lại quyết định</button>
+</section>
+
+<!-- OPTION A · Kết quả. Kỳ vọng: xem đoạn cuối, quyết định lưu bản sửa hoặc giữ nguyên, tự tìm lại chỗ chỉnh và reset. -->
+<section id="result" hidden>
+<p class="eyebrow">Quyết định</p>
+<h1>Xem lại trước khi hoàn tất</h1>
+<div class="grid">
+<article class="card"><h2>Đoạn kết quả kiểm thử</h2><p class="content" id="final-text"></p><details><summary>Đối chiếu đoạn gốc</summary><p data-fixture="original"></p></details></article>
+<aside class="card"><h2>Tiêu chí rubric</h2><p data-fixture="rubric"></p><h3>Điều kiện bác bỏ trong bài gốc</h3><blockquote data-fixture="condition"></blockquote><h3>Kết quả kiểm thử trong bài gốc</h3><blockquote data-fixture="original"></blockquote><p class="notice">Bản mẫu gốc chưa có số liệu kiểm thử cụ thể. Hãy kiểm tra nội dung bạn muốn giữ trong bài.</p></aside>
+</div>
+<div class="actions"><button id="back" type="button">Quay lại rà soát</button><button id="keep" type="button">Giữ bài gốc</button><button class="primary" id="confirm" type="button">Xác nhận bản sửa</button></div>
+<p id="outcome" role="status"></p>
+</section>
+</main>
+
+<script>
+const fixture = {
+  hypothesis: 'Nếu thêm bộ nhớ đệm cho danh sách bài tập, thời gian tải ở lượt mở lại sẽ giảm so với bản chưa có bộ nhớ đệm. Giả thuyết bị bác bỏ nếu thời gian tải ở lượt mở lại bằng hoặc cao hơn bản đối chứng.',
+  original: 'Nhóm mở lại màn hình danh sách bài tập trên cả hai phiên bản. Phiên bản có bộ nhớ đệm có vẻ hiển thị danh sách nhanh hơn.',
+  rubric: 'Giả thuyết có tính phản biện và có dẫn chứng kiểm thử cụ thể.',
+  task: 'Kiểm tra bài mẫu theo tiêu chí này và quyết định sửa hay giữ nguyên nội dung bài.'
+};
+fixture.condition = fixture.hypothesis.slice(fixture.hypothesis.indexOf('Giả thuyết bị bác bỏ'));
+
+const byId = id => document.getElementById(id);
+for (const node of document.querySelectorAll('[data-fixture]')) {
+  node.textContent = fixture[node.dataset.fixture];
+}
+
+let current = fixture.original;
+let history = [];
+let selectedSegment = null; // 'hypothesis' | 'original' | null
+let inspectedSegment = null;
+let editing = false;
+
+function show(screen, moveFocus = true) {
+  for (const id of ['context', 'workspace', 'result']) byId(id).hidden = id !== screen;
+  if (moveFocus) {
+    const heading = byId(screen).querySelector('h1');
+    heading.tabIndex = -1;
+    heading.focus();
+  }
+}
+
+function render() {
+  byId('text-hypothesis').textContent = fixture.hypothesis;
+  byId('text-current').textContent = current;
+
+  const isHyp = selectedSegment === 'hypothesis';
+  const isOrig = selectedSegment === 'original';
+  byId('seg-hypothesis').setAttribute('aria-pressed', String(isHyp));
+  byId('seg-original').setAttribute('aria-pressed', String(isOrig));
+
+  const hasCriterion = byId('criterion').value === 'rubric';
+  byId('inspect').disabled = !selectedSegment || !hasCriterion || editing;
+
+  if (!selectedSegment && !hasCriterion) {
+    byId('hint').textContent = 'Hãy chọn một đoạn ở cột bên trái và chọn tiêu chí rubric.';
+  } else if (!selectedSegment) {
+    byId('hint').textContent = 'Đã chọn tiêu chí. Hãy bấm chọn Đoạn 1 hoặc Đoạn 2 ở cột bên trái.';
+  } else if (!hasCriterion) {
+    byId('hint').textContent = 'Đã chọn đoạn. Hãy chọn tiêu chí rubric bên trên rồi bấm Đối chiếu.';
+  } else {
+    const segName = isHyp ? 'Đoạn 1 (Giả thuyết)' : 'Đoạn 2 (Kết quả kiểm thử)';
+    byId('hint').textContent = `Sẵn sàng đối chiếu ${segName} với tiêu chí đã chọn.`;
+  }
+
+  byId('inspector').hidden = !inspectedSegment;
+  const okBox = byId('finding-ok');
+  const noticeBox = byId('finding-notice');
+
+  if (inspectedSegment === 'hypothesis') {
+    byId('inspected-label').textContent = 'Đoạn 1 · Giả thuyết';
+    byId('inspected-evidence').textContent = fixture.condition;
+    okBox.hidden = false;
+    okBox.textContent = 'Đáp ứng vế phản biện: Câu này nêu rõ điều kiện có thể bác bỏ giả thuyết.';
+    noticeBox.hidden = false;
+    noticeBox.textContent = 'Chưa thấy bằng chứng kiểm thử cụ thể trong đoạn đã chọn. AI không tự quét các đoạn khác trong bài.';
+  } else if (inspectedSegment === 'original') {
+    byId('inspected-label').textContent = 'Đoạn 2 · Kết quả kiểm thử';
+    if (current === fixture.original) {
+      byId('inspected-evidence').textContent = 'Phiên bản có bộ nhớ đệm có vẻ hiển thị danh sách nhanh hơn.';
+      okBox.hidden = true;
+      noticeBox.hidden = false;
+      noticeBox.textContent = 'Chưa thấy bằng chứng kiểm thử cụ thể trong đoạn đã chọn (thiếu số lượt thử và thời gian tải của từng phiên bản).';
+    } else {
+      byId('inspected-evidence').textContent = current;
+      okBox.hidden = true;
+      noticeBox.hidden = false;
+      noticeBox.textContent = 'Đoạn văn đã được chỉnh sửa. Hãy tự đối chiếu xem nội dung mới đã nêu số liệu kiểm thử cụ thể hoặc làm rõ phần còn thiếu chưa.';
+    }
+  }
+
+  const changed = current !== fixture.original;
+  byId('original-view').hidden = !changed;
+  byId('undo').hidden = !history.length;
+  byId('editor').hidden = !editing;
+  byId('edit').disabled = editing;
+  byId('undo').disabled = editing;
+  byId('review').disabled = editing;
+}
+
+function toggleSegment(segment) {
+  selectedSegment = selectedSegment === segment ? null : segment;
+  if (!selectedSegment) inspectedSegment = null;
+  render();
+}
+
+byId('seg-hypothesis').onclick = () => toggleSegment('hypothesis');
+byId('seg-original').onclick = () => toggleSegment('original');
+byId('criterion').onchange = () => {
+  if (!byId('criterion').value) inspectedSegment = null;
+  render();
+};
+
+byId('inspect').onclick = () => {
+  if (!selectedSegment || byId('criterion').value !== 'rubric') return;
+  inspectedSegment = selectedSegment;
+  render();
+  byId('inspector-title').focus();
+};
+
+byId('close-inspector').onclick = () => {
+  inspectedSegment = null;
+  render();
+  byId('inspect').focus();
+};
+
+byId('pick-other').onclick = () => {
+  inspectedSegment = null;
+  selectedSegment = selectedSegment === 'hypothesis' ? 'original' : 'hypothesis';
+  render();
+  byId(selectedSegment === 'hypothesis' ? 'seg-hypothesis' : 'seg-original').focus();
+};
+
+byId('edit').onclick = () => {
+  editing = true;
+  byId('revision').value = current;
+  byId('status').textContent = '';
+  render();
+  byId('revision').focus();
+};
+
+byId('cancel').onclick = () => {
+  editing = false;
+  render();
+  byId('edit').focus();
+};
+
+byId('editor').onsubmit = event => {
+  event.preventDefault();
+  const value = byId('revision').value.trim();
+  if (!value) {
+    byId('status').textContent = 'Hãy nhập nội dung cho đoạn kết quả kiểm thử.';
+    byId('revision').focus();
+    return;
+  }
+  if (value !== current) history.push(current);
+  current = value;
+  editing = false;
+  render();
+  byId('status').textContent = 'Đã lưu đoạn bạn tự sửa.';
+  byId('edit').focus();
+};
+
+byId('undo').onclick = () => {
+  if (!history.length) return;
+  current = history.pop();
+  render();
+  byId('status').textContent = 'Đã khôi phục nội dung trước lần sửa vừa rồi.';
+  byId('edit').focus();
+};
+
+byId('review').onclick = () => {
+  byId('final-text').textContent = current;
+  byId('confirm').hidden = current === fixture.original;
+  byId('keep').disabled = false;
+  byId('confirm').disabled = false;
+  byId('outcome').textContent = '';
+  show('result');
+};
+
+byId('back').onclick = () => show('workspace');
+
+function finish(keepOriginal) {
+  if (keepOriginal) {
+    current = fixture.original;
+    history = [];
+  }
+  byId('final-text').textContent = current;
+  byId('confirm').hidden = keepOriginal;
+  byId('keep').disabled = true;
+  byId('confirm').disabled = true;
+  byId('outcome').textContent = keepOriginal
+    ? 'Đã hoàn tất rà soát và giữ bài gốc.'
+    : 'Đã hoàn tất rà soát và giữ bản sửa của bạn.';
+  byId('status').textContent = '';
+  render();
+  byId('back').focus();
+}
+
+byId('keep').onclick = () => finish(true);
+byId('confirm').onclick = () => finish(false);
+
+byId('reset').onclick = () => {
+  current = fixture.original;
+  history = [];
+  selectedSegment = null;
+  inspectedSegment = null;
+  editing = false;
+  byId('criterion').value = '';
+  byId('revision').value = '';
+  byId('status').textContent = '';
+  byId('outcome').textContent = '';
+  for (const detail of document.querySelectorAll('details')) detail.open = false;
+  render();
+  show('context');
+};
+
+byId('start').onclick = () => show('workspace');
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option B · Rà soát bài theo rubric</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#172536;background:#f3f6fa;line-height:1.55}
+*{box-sizing:border-box} body{margin:0} header{background:white;border-bottom:1px solid #dce3ec}
+.bar,main{max-width:1080px;margin:auto;padding:1rem 1.5rem}
+.bar,.actions{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+.bar{justify-content:space-between} main{padding-top:2rem}
+h1,h2,h3,p{margin:0 0 .85rem} h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.2} h2{font-size:1.25rem} h3{font-size:1rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.3rem 0}
+.card{background:white;border:1px solid #dce3ec;border-radius:14px;padding:1.25rem;min-width:0}
+.muted,.eyebrow{color:#4e6074}.eyebrow{font-size:.85rem;font-weight:650}
+button{font:inherit;font-weight:650;border:1px solid #acbbcd;border-radius:8px;padding:.5rem .8rem;background:#fff;color:inherit;cursor:pointer}
+button:hover{background:#e8effa}.primary{background:#174483;color:#fff;border-color:#174483}.primary:hover{background:#123467}
+button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #3976cf;outline-offset:3px}
+.criterion{text-align:left;width:100%;margin-bottom:1rem}.criterion[aria-expanded=true]{background:#e8effa}
+blockquote,.draft,.notice{margin:.5rem 0 1rem;padding:.7rem .85rem;background:#eef4fc;border-left:3px solid #6c94cb}
+.notice{background:#fff5dc;border-color:#b57900}.highlight{background:#fff0ae;border-radius:4px;outline:3px solid #fff0ae}
+textarea{width:100%;font:inherit;padding:.6rem;border:1px solid #8191a5;border-radius:6px;resize:vertical}
+summary{cursor:pointer;font-weight:650} details{margin:.85rem 0}.content{white-space:pre-wrap;overflow-wrap:anywhere}
+#status{margin:.7rem 0;color:#28476a}.actions{margin-top:1rem}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="bar"><strong>Rà soát bài theo rubric</strong><button id="reset" type="button">Bắt đầu lại</button></div></header>
+<main>
+<!-- OPTION B · Bối cảnh. Kỳ vọng: đọc bài, hiểu mục tiêu, tự bắt đầu. Quan sát: người thử đọc bài hay rubric trước, có dừng lại vì chưa hiểu nhiệm vụ không. Không giải thích tiêu chí hoặc tiết lộ chỗ thiếu. -->
+<section id="context">
+<p class="eyebrow">Bối cảnh</p>
+<h1>Rà soát báo cáo trước khi nộp</h1>
+<p>Bạn còn khoảng 3 tiếng để nộp bài lab lập trình. Báo cáo đã có bản nháp và bạn muốn biết phần nào đã đáp ứng tiêu chí bên dưới.</p>
+<div class="grid">
+<article class="card"><h2>Báo cáo kiểm thử</h2><p class="muted">Dữ liệu tổng hợp để thử prototype</p><h3>Giả thuyết</h3><p data-fixture="hypothesis"></p><h3>Kết quả kiểm thử</h3><p data-fixture="original"></p></article>
+<aside class="card"><h2>Tiêu chí rubric</h2><p data-fixture="rubric"></p><h3>Nhiệm vụ</h3><p data-fixture="task"></p></aside>
+</div>
+<button class="primary" id="start">Bắt đầu</button>
+</section>
+<!-- OPTION B · Tương tác. Kỳ vọng: chọn tiêu chí, nối trích dẫn với đoạn gốc, hiểu giới hạn dữ liệu và quyết định xử lý gợi ý. Quan sát: có đọc nguồn, nhầm bản nháp là dữ kiện, tìm đường tự sửa hoặc bỏ qua. Không chỉ nút tiêu chí, vùng tô sáng, nút áp dụng hoặc hoàn tác. -->
+<section id="workspace" hidden>
+<p class="eyebrow">Rà soát</p><h1>Đối chiếu bài và rubric</h1>
+<p data-fixture="task"></p>
+<p class="muted">AI mô phỏng lập bản đồ từ tiêu chí đến đoạn liên quan và chuẩn bị bản nháp. Bạn quyết định nội dung cuối cùng. Nhận xét dựa trên văn bản gốc. AI mô phỏng không chạy code, kiểm tra toàn bài lab hay xác định điểm giảng viên sẽ chấm.</p>
+<div class="grid">
+<article class="card">
+<h2>Báo cáo kiểm thử</h2><h3>Giả thuyết</h3><p id="mapped-hypothesis"></p>
+<h3>Kết quả kiểm thử</h3><p class="content" id="current"></p>
+<details id="original-view" hidden><summary>Xem đoạn gốc</summary><p id="original-evidence" data-fixture="original"></p></details>
+<form id="editor" hidden>
+<label for="revision"><strong>Sửa đoạn kết quả kiểm thử</strong></label>
+<textarea id="revision" rows="6" required></textarea>
+<div class="actions"><button class="primary" type="submit">Lưu bản sửa</button><button type="button" id="cancel">Hủy sửa</button></div>
+</form>
+<div class="actions"><button id="edit">Tự sửa</button><button id="undo" hidden>Hoàn tác lần sửa vừa rồi</button></div>
+<p id="status" role="status"></p>
+</article>
+<aside class="card">
+<h2>Tiêu chí rubric</h2>
+<button class="criterion" id="select" aria-controls="analysis" aria-expanded="false"><span data-fixture="rubric"></span><br><small>Bài gốc · Khớp một phần ▾</small></button>
+<div id="analysis" hidden>
+<h3>Điều gì có thể bác bỏ giả thuyết?</h3>
+<blockquote data-fixture="condition"></blockquote>
+<p>Trong bài mẫu, câu này nêu kết quả nào sẽ khiến nhóm bác bỏ dự đoán. Đây là căn cứ cho vế “có tính phản biện”.</p>
+<h3>Bài đã ghi nhận kết quả thử nào?</h3>
+<blockquote data-fixture="original"></blockquote>
+<p class="notice"><strong>Chưa đủ minh chứng.</strong> Báo cáo mô tả kết quả chung. Bản mẫu chưa ghi số lượt, thời gian tải của từng phiên bản. Chưa thể kết luận giả thuyết được ủng hộ.</p>
+<div id="proposal">
+<h3>Bản nháp do AI đề xuất</h3>
+<p class="draft" data-fixture="proposal"></p>
+<p class="muted">Bản nháp diễn đạt rõ phần còn thiếu. Nếu có số liệu thực tế, bạn có thể bổ sung khi sửa.</p>
+<div class="actions"><button class="primary" id="apply">Áp dụng bản nháp</button><button id="revise">Chỉnh bản nháp</button><button id="skip">Bỏ qua gợi ý</button></div>
+</div>
+<button id="reopen" hidden>Xem lại gợi ý</button>
+</div>
+</aside>
+</div>
+<button class="primary" id="review">Xem lại quyết định</button>
+</section>
+<!-- Ghi chú điều phối từ ngày 17: Lab 16 từng nhận 9/10 rồi hỏi bạn; Lab 14 tự rà submission/README và vẫn lấn cấn test; bài đảo đèn lồng còn vướng cả hiểu yêu cầu và chạy code. Sau quyết định hỏi: Bạn dựa vào đâu? Nếu đây là bài thật, bước tiếp theo của bạn là gì? Tránh gợi sẵn việc hỏi giảng viên. -->
+<!-- OPTION B · Kết quả. Kỳ vọng: xem đoạn cuối, quyết định lưu bản sửa hoặc giữ nguyên, tự tìm lại chỗ chỉnh và reset. Quan sát: có biết bản nào được giữ, có nhầm xác nhận với nộp bài không. Không giải thích lựa chọn trước khi người thử thao tác. -->
+<section id="result" hidden>
+<p class="eyebrow">Quyết định</p><h1>Xem lại trước khi hoàn tất</h1>
+<div class="grid">
+<article class="card"><h2>Đoạn kết quả kiểm thử</h2><p class="content" id="final-text"></p><details><summary>Đối chiếu đoạn gốc</summary><p data-fixture="original"></p></details></article>
+<aside class="card"><h2>Tiêu chí rubric</h2><p data-fixture="rubric"></p><h3>Điều kiện bác bỏ trong bài gốc</h3><blockquote data-fixture="condition"></blockquote><h3>Kết quả kiểm thử trong bài gốc</h3><blockquote data-fixture="original"></blockquote><p class="notice">Bản mẫu gốc chưa có số liệu kiểm thử cụ thể. Hãy kiểm tra nội dung bạn muốn giữ trong bài.</p></aside>
+</div>
+<div class="actions"><button id="back">Quay lại rà soát</button><button id="keep">Giữ bài gốc</button><button class="primary" id="confirm">Xác nhận bản sửa</button></div>
+<p id="outcome" role="status"></p>
+</section>
+</main>
+<script>
+const fixture = {
+  hypothesis: 'Nếu thêm bộ nhớ đệm cho danh sách bài tập, thời gian tải ở lượt mở lại sẽ giảm so với bản chưa có bộ nhớ đệm. Giả thuyết bị bác bỏ nếu thời gian tải ở lượt mở lại bằng hoặc cao hơn bản đối chứng.',
+  original: 'Nhóm mở lại màn hình danh sách bài tập trên cả hai phiên bản. Phiên bản có bộ nhớ đệm có vẻ hiển thị danh sách nhanh hơn.',
+  rubric: 'Giả thuyết có tính phản biện và có dẫn chứng kiểm thử cụ thể.',
+  task: 'Kiểm tra bài mẫu theo tiêu chí này và quyết định sửa hay giữ nguyên nội dung bài.',
+  proposal: 'Nhóm mở lại màn hình danh sách bài tập trên cả hai phiên bản và quan sát thấy bản có bộ nhớ đệm có vẻ tải nhanh hơn. Báo cáo hiện chưa ghi số lượt thử và thời gian tải của từng phiên bản, nên chưa thể kết luận giả thuyết được ủng hộ.'
+};
+fixture.condition = fixture.hypothesis.slice(fixture.hypothesis.indexOf('Giả thuyết bị bác bỏ'));
+const byId = id => document.getElementById(id);
+for (const node of document.querySelectorAll('[data-fixture]')) {
+  node.textContent = fixture[node.dataset.fixture];
+}
+
+let current = fixture.original;
+let history = [];
+let selected = false;
+let editing = false;
+let disposition = 'open';
+
+function show(screen, moveFocus = true) {
+  for (const id of ['context', 'workspace', 'result']) byId(id).hidden = id !== screen;
+  if (moveFocus) {
+    const heading = byId(screen).querySelector('h1');
+    heading.tabIndex = -1;
+    heading.focus();
+  }
+}
+
+function render() {
+  const hypothesis = byId('mapped-hypothesis');
+  const condition = document.createElement('span');
+  condition.textContent = fixture.condition;
+  condition.classList.toggle('highlight', selected);
+  hypothesis.replaceChildren(fixture.hypothesis.slice(0, -fixture.condition.length), condition);
+  const changed = current !== fixture.original;
+  byId('current').textContent = current;
+  byId('current').classList.toggle('highlight', selected && !changed);
+  byId('select').setAttribute('aria-expanded', selected);
+  byId('analysis').hidden = !selected;
+  byId('original-view').hidden = !changed;
+  if (selected && changed) byId('original-view').open = true;
+  byId("original-evidence").classList.toggle("highlight", selected && changed);
+  byId('undo').hidden = !history.length;
+  byId('editor').hidden = !editing;
+  byId('edit').disabled = editing;
+  byId('undo').disabled = editing;
+  byId('review').disabled = editing;
+  byId('proposal').hidden = disposition !== 'open';
+  byId('reopen').hidden = disposition === 'open';
+  byId('apply').disabled = editing;
+  byId('revise').disabled = editing;
+}
+
+function commit(value, nextDisposition, message) {
+  if (value !== current) history.push({current, disposition});
+  current = value;
+  disposition = nextDisposition;
+  editing = false;
+  render();
+  byId('status').textContent = message;
+}
+
+function openEditor(text, fromProposal) {
+  editing = true;
+  byId('revision').value = text;
+  byId('editor').dataset.fromProposal = String(fromProposal);
+  byId('status').textContent = '';
+  render();
+  byId('revision').focus();
+}
+
+byId('reset').onclick = () => {
+  current = fixture.original;
+  history = [];
+  selected = false;
+  editing = false;
+  disposition = 'open';
+  byId('revision').value = '';
+  byId('status').textContent = '';
+  byId('outcome').textContent = '';
+  for (const detail of document.querySelectorAll('details')) detail.open = false;
+  render();
+  show('context');
+};
+byId('start').onclick = () => show('workspace');
+byId('select').onclick = () => { selected = !selected; render(); };
+byId('edit').onclick = () => openEditor(current, false);
+byId('revise').onclick = () => openEditor(fixture.proposal, true);
+byId('cancel').onclick = () => { editing = false; render(); byId('edit').focus(); };
+byId('editor').onsubmit = event => {
+  event.preventDefault();
+  const value = byId('revision').value.trim();
+  if (!value) {
+    byId('status').textContent = 'Hãy nhập nội dung cho đoạn kết quả kiểm thử.';
+    byId('revision').focus();
+    return;
+  }
+  const next = byId('editor').dataset.fromProposal === 'true' ? 'applied' : disposition;
+  commit(value, next, 'Đã lưu đoạn bạn sửa.');
+  byId('edit').focus();
+};
+byId('apply').onclick = () => {
+  commit(fixture.proposal, 'applied', 'Đã áp dụng bản nháp vào đoạn kết quả kiểm thử.');
+  byId('undo').focus();
+};
+byId('skip').onclick = () => {
+  disposition = 'skipped';
+  render();
+  byId('status').textContent = 'Đã bỏ qua gợi ý. Bạn vẫn có thể tự sửa đoạn kết quả.';
+  byId('reopen').focus();
+};
+byId('reopen').onclick = () => { disposition = 'open'; render(); byId('apply').focus(); };
+byId('undo').onclick = () => {
+  ({current, disposition} = history.pop());
+  render();
+  byId('status').textContent = 'Đã khôi phục nội dung trước lần sửa vừa rồi.';
+  byId('edit').focus();
+};
+byId('review').onclick = () => {
+  byId('final-text').textContent = current;
+  byId('confirm').hidden = current === fixture.original;
+  byId('keep').disabled = false;
+  byId('confirm').disabled = false;
+  byId('outcome').textContent = '';
+  show('result');
+};
+byId('back').onclick = () => show('workspace');
+function finish(keepOriginal) {
+  if (keepOriginal) {
+    current = fixture.original;
+    history = [];
+    disposition = 'open';
+  }
+  byId('final-text').textContent = current;
+  byId('confirm').hidden = keepOriginal;
+  byId('keep').disabled = true;
+  byId('confirm').disabled = true;
+  byId('outcome').textContent = keepOriginal
+    ? 'Đã hoàn tất rà soát và giữ bài gốc.'
+    : 'Đã hoàn tất rà soát và giữ bản sửa của bạn.';
+  byId('status').textContent = '';
+  render();
+  byId('back').focus();
+}
+byId('keep').onclick = () => finish(true);
+byId('confirm').onclick = () => finish(false);
+render();
+</script>
+</body>
+</html>
