@@ -38,7 +38,7 @@
 | **Hành động đầu tiên: nhìn/bấm vào đâu?** | Đọc lướt bài mẫu, bấm `Bắt đầu kiểm tra`, rồi mở tiêu chí có nhãn `Đáp ứng một phần · Bấm để xem lý do` ở cột phải. |
 | **Do dự: dừng ở đâu, khoảng bao lâu?** | Dừng khoảng 5–8 giây đọc phần giải thích `Chưa đủ số liệu`: bài mẫu chưa ghi số lần thử hoặc thời gian tải của hai phiên bản. Không gặp khó khăn về giao diện. |
 | **Căn cứ: có mở/đọc phần tiêu chí hoặc kết quả không?** | Đọc tiêu chí, câu nêu khi nào dự đoán sai, đoạn kết quả thử hiện tại và lý do thiếu số liệu trước khi quyết định. |
-| **Hiểu nhầm: mong đợi gì, prototype thực sự làm gì?** | Không có hiểu nhầm; nhận biết rõ ràng giao diện 2 cột đang giúp mình tự đối chiếu chứ không tự động thay đổi văn bản gốc. |
+| **Hiểu nhầm: mong đợi gì, prototype thực sự làm gì?** | Không hiểu nhầm về cơ chế giao diện 2 cột (biết hệ thống hỗ trợ đối chiếu, không tự sửa văn bản gốc); tuy nhiên ở bước chốt quyết định lại nói AI rà soát “đã đủ theo tiêu chí” trong khi màn hình vẫn hiển thị `Đáp ứng một phần` và `Chưa đủ số liệu`. |
 | **Cần trợ giúp: hỏi gì, ở bước nào?** | Không hỏi trợ giúp; thao tác tự tin và mượt mà trong suốt quá trình thử nghiệm B. |
 | **Sửa và phục hồi: có dùng, sửa, bỏ qua gợi ý hoặc hoàn tác không?** | Người thử nói muốn tự tìm minh chứng thật để bổ sung thay vì dùng nguyên văn gợi ý. Ở bài mẫu, người thử chọn giữ nội dung ban đầu. Phiếu không ghi việc mở ô `Tự sửa phần kết quả` hoặc dùng nút `Dùng gợi ý này`. |
 | **Kết quả: hoàn thành nhiệm vụ chưa; định giữ hay sửa; dựa vào đâu?** | Hoàn thành lượt trải nghiệm và chọn giữ bài mẫu. Đây là quyết định của người thử; trên màn hình B, tiêu chí vẫn mang nhãn `Đáp ứng một phần` và phần phân tích ghi `Chưa đủ số liệu`. |

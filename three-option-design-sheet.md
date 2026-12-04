@@ -14,11 +14,11 @@
 
 Các câu trích dẫn dưới đây được giữ nguyên theo tài liệu phỏng vấn do nhóm cung cấp. Chúng là bằng chứng định tính từ ba người được phỏng vấn, không đại diện cho mọi sinh viên.
 
-| Người được phỏng vấn | Bối cảnh / dữ kiện ghi nhận | Trích dẫn |
+| Người được phỏng vấn (Người phỏng vấn) | Bối cảnh / dữ kiện ghi nhận | Trích dẫn |
 | --- | --- | --- |
-| Nguyễn Hải Anh (2A202603484) | Trước deadline Lab 16, khó đối chiếu tiêu chí giả thuyết phản biện; phản hồi AI chung chung làm tăng bất an, sau đó mất thời gian trao đổi với bạn. | “Mất oan gần 2 tiếng vật lộn lúc tranh luận và AI mà nộp xong thì trong đầu vẫn thấy rất là bất an.” |
-| Lê Quang Huy (2A202603470) | Rà soát nhiều lần báo cáo Lab 14 nhưng chưa chắc phần kết quả chạy code/test thể hiện đủ độ sâu và yêu cầu. | “mình cũng kiểm tra mấy lần nhưng mà vẫn cứ phân vân là không biết là đã nộp thiếu cái phần nào, đã đủ cái yêu cầu mà bên lab đã đưa ra hay chưa.” |
-| Đào Kiên Cường (2A202603396) | Khi làm bài game sát deadline, dùng AI hỗ trợ nhưng vẫn không rõ bài hoàn thiện tới đâu và có đạt yêu cầu không. | “mình không thực sự biết bài của mình đã hoàn thiện tới mức nào và cũng không thực sự biết được chính xác bài của mình có đạt được yêu cầu không.” |
+| Tester 2 — sinh viên bài Lab 16 (Nguyễn Hải Anh · `2A202603484` phỏng vấn) | Trước deadline Lab 16, khó đối chiếu tiêu chí giả thuyết phản biện; phản hồi AI chung chung làm tăng bất an, sau đó mất thời gian trao đổi với bạn. | “Mất oan gần 2 tiếng vật lộn lúc tranh luận và AI mà nộp xong thì trong đầu vẫn thấy rất là bất an.” |
+| Tester 3 — sinh viên bài Lab 14 (Lê Quang Huy · `2A202603470` phỏng vấn) | Rà soát nhiều lần báo cáo Lab 14 nhưng chưa chắc phần kết quả chạy code/test thể hiện đủ độ sâu và yêu cầu. | “mình cũng kiểm tra mấy lần nhưng mà vẫn cứ phân vân là không biết là đã nộp thiếu cái phần nào, đã đủ cái yêu cầu mà bên lab đã đưa ra hay chưa.” |
+| AC — bạn học cùng lớp (Đào Kiên Cường · `2A202603396` phỏng vấn) | Khi làm bài game sát deadline, dùng AI hỗ trợ nhưng vẫn không rõ bài hoàn thiện tới đâu và có đạt yêu cầu không. | “mình không thực sự biết bài của mình đã hoàn thiện tới mức nào và cũng không thực sự biết được chính xác bài của mình có đạt được yêu cầu không.” |
 
 **Ẩn số cần kiểm tra:** Khi AI chỉ ra mối liên hệ cụ thể giữa rubric và nội dung bài, người học có thể tự quyết định sửa/giữ bài hay vẫn cần xác nhận từ giảng viên/bạn học? Mức chủ động và lượng minh chứng nào giúp việc rà soát dễ hiểu mà vẫn giữ quyền kiểm soát của người học?
 
