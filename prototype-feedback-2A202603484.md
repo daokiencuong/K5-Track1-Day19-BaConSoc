@@ -1,6 +1,6 @@
 # Feedback Note — Nguyễn Hải Anh
 
-> Phiếu phản hồi do nhóm cung cấp cho phiên Nguyễn Hải Anh điều phối; nội dung được dùng làm đầu vào cho bản tổng hợp nhóm.
+> Phiếu phản hồi do nhóm cung cấp cho phiên Nguyễn Hải Anh điều phối; tên nút và mô tả giao diện được đối chiếu với HTML hiện tại. Câu nói được ghi là nguyên văn và lựa chọn của người thử được giữ nguyên.
 
 ## Thông tin phiên
 
@@ -47,7 +47,7 @@
 | Căn cứ: có mở/đọc phần tiêu chí, đoạn liên quan hoặc giải thích không? | Đọc rất kỹ dòng chú thích giới hạn của AI (“AI không chạy chương trình và không cho biết giảng viên sẽ chấm bao nhiêu điểm”), đối chiếu đoạn tô sáng với phần nội dung ban đầu rồi mới xem gợi ý sửa. |
 | Hiểu nhầm: mong đợi gì, prototype thực sự làm gì? | Không hiểu nhầm luồng chính; nhận ra ngay đoạn tô sáng là chỗ cần xem lại và biết mình có 3 lựa chọn: tự sửa, dùng gợi ý hoặc bỏ qua. |
 | Cần trợ giúp: hỏi gì, ở bước nào? | Không hỏi trợ giúp trong suốt quá trình thao tác. |
-| Sửa và phục hồi: có dùng, sửa, bỏ qua gợi ý hoặc hoàn tác không? | Bấm xem gợi ý sửa, không dùng nguyên văn ngay mà bấm vào phần tự sửa để chỉnh lại câu chữ theo cách diễn đạt của mình, rồi kiểm tra lại nút `Xem nội dung ban đầu`. |
+| Sửa và phục hồi: có dùng, sửa, bỏ qua gợi ý hoặc hoàn tác không? | Xem gợi ý hiện dưới phần phân tích, không dùng nguyên văn mà chọn `Tự sửa phần kết quả` để chỉnh lại câu chữ theo cách diễn đạt của mình, rồi mở `Xem nội dung ban đầu` để đối chiếu. |
 | Kết quả: hoàn thành nhiệm vụ chưa; định giữ hay sửa; dựa vào đâu? | Hoàn thành nhanh và rõ ràng; quyết định sửa phần kết quả dựa vào đoạn tô sáng và phần chỉ rõ bài đang thiếu số liệu đo đạc cụ thể. |
 
 **Câu nói đáng chú ý (nguyên văn nếu có):** “Nhìn kiểu này dễ hiểu nè, nó chỉ thẳng chỗ nào trong bài liên quan tới tiêu chí rồi giải thích thiếu gì, chứ không khen đại kiểu 9/10 làm mình đoán mò.”
@@ -56,9 +56,9 @@
 
 | Hành vi cần ghi | Ghi chép khách quan: thao tác, thời điểm, lời nói nguyên văn |
 | --- | --- |
-| Hành động đầu tiên: nhìn/bấm vào đâu? | Bấm nút `Kiểm tra toàn bộ bài mẫu`, chờ màn hình quét xong rồi nhìn thẳng vào các thẻ trạng thái (đạt / cần xem lại) và khung so sánh `Bản gốc` – `Bản đề xuất`. |
-| Do dự: dừng ở đâu, khoảng bao lâu? | Dừng khá lâu (khoảng 20–30 giây) trước khung `Bản đề xuất` ở mục cần sửa để đọc đi đọc lại từng chữ, so với `Bản gốc` xem AI có thêm chi tiết lạ vào không. |
-| Căn cứ: có xem phần đã đạt/chưa đủ, nội dung hiện tại và gợi ý không? | Có xem cả mục đã đạt lẫn mục cần sửa, đối chiếu kỹ hai cột `Bản gốc` và `Bản đề xuất` cùng phần lưu ý “Bạn luôn quyết định”. |
+| Hành động đầu tiên: nhìn/bấm vào đâu? | Bấm `Kiểm tra toàn bộ bài mẫu`, chờ màn hình kiểm tra xong rồi nhìn phần dự đoán `Đã nêu rõ`, phần kết quả thử còn thiếu số liệu và hai khung `Nội dung hiện tại` / `Gợi ý của AI`. |
+| Do dự: dừng ở đâu, khoảng bao lâu? | Dừng khoảng 20–30 giây trước khung `Gợi ý của AI` để đọc lại câu chữ, so với `Nội dung hiện tại` xem AI có thêm chi tiết lạ vào không. |
+| Căn cứ: có xem phần đã đạt/chưa đủ, nội dung hiện tại và gợi ý không? | Xem cả mục dự đoán đã nêu rõ điều kiện sai lẫn mục kết quả thử thiếu số liệu, đối chiếu `Nội dung hiện tại` với `Gợi ý của AI` và đọc lưu ý `Bạn luôn quyết định`. |
 | Hiểu nhầm: mong đợi gì, prototype thực sự làm gì? | Lúc mới bấm quét có hơi lo AI sẽ tự ghi đè bài luôn, nhưng đọc dòng lưu ý thấy nội dung ban đầu vẫn được giữ nguyên cho đến khi tự xác nhận nên yên tâm hơn. |
 | Cần trợ giúp: hỏi gì, ở bước nào? | Hỏi: “Nếu mình bấm dùng bản đề xuất này rồi thì có quay lại sửa tay từng chữ được không?” khi xem phần Diff. |
 | Sửa và phục hồi: có dùng, bỏ qua, tự sửa, hủy thay đổi hoặc làm lại không? | Bỏ qua gợi ý viết sẵn cho `Phần 2`, chọn tự sửa để tự viết câu mới thay vì dùng nguyên văn của AI. |
@@ -83,7 +83,7 @@ Chỉ ghi thao tác, thời điểm và lời nói thực tế. Không giải th
 
 - Ở Option B, người thử bấm ngay vào tiêu chí để xem đoạn tô sáng màu vàng và đọc kỹ dòng giới hạn năng lực AI trước khi mở gợi ý sửa.
 - Ở Option B, người thử không bấm áp dụng nguyên văn gợi ý mà chọn tự sửa lại theo cách diễn đạt cá nhân, rồi mở `Xem nội dung ban đầu` để đối chiếu.
-- Ở Option C, người thử dừng 20–30 giây ở khung `Bản gốc` vs `Bản đề xuất` và từ chối dùng đoạn AI viết sẵn.
+- Ở Option C, người thử dừng 20–30 giây ở hai khung `Nội dung hiện tại` / `Gợi ý của AI` và từ chối dùng đoạn AI viết sẵn.
 - Ở Option A, người thử khựng 10–15 giây khi phải tự chọn từng phần để kiểm tra và nói việc bấm từng khúc sẽ mất công nếu bài dài.
 
 ### 2. Interpreted — Nhận định của nhóm

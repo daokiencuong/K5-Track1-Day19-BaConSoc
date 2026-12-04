@@ -1,6 +1,6 @@
 # BaConSoc — Three Option Design Sheet
 
-> **Trạng thái:** Bản tổng hợp Chặng 1–3 làm cơ sở cho prototype. Ba file HTML và link được ghi ở `prototype-link.md`; nhóm vẫn cần xác nhận nội dung dùng chung thực tế, quyền truy cập link và dữ kiện kiểm thử trước khi nộp.
+> **Tài liệu thiết kế:** Bản tổng hợp Chặng 1–3 và cập nhật sau ba phiếu phản hồi. Ba file HTML và link trải nghiệm được ghi ở `prototype-link.md`.
 
 ## 1. Case và Hypothesis Problem
 
@@ -32,7 +32,7 @@ Các câu trích dẫn dưới đây được giữ nguyên theo tài liệu ph�
 | Tình huống | Còn khoảng 2–3 tiếng trước deadline; bài cơ bản đã hoàn thành nhưng người học phân vân về một tiêu chí rubric định tính. |
 | Nhiệm vụ | Rà soát cùng một tiêu chí bằng cùng một bài mẫu, xem căn cứ AI đưa ra, rồi quyết định sửa hay giữ nguyên. |
 | Kết quả mong muốn | Người học xác định được bằng chứng nào trong bài đáp ứng/chưa đáp ứng tiêu chí và tự quyết định bước tiếp theo. Đây là mục tiêu của prototype, chưa phải kết quả đã được chứng minh. |
-| Dữ liệu mẫu | Cùng một trích đoạn báo cáo giả lập và cùng rubric: “Giả thuyết có tính phản biện và có dẫn chứng kiểm thử cụ thể”. Nội dung mẫu cuối cùng cần được chốt trước khi dựng cả ba option. |
+| Dữ liệu mẫu | Cả ba HTML dùng cùng dự đoán về việc lưu tạm danh sách bài tập, cùng đoạn kết quả thử định tính, cùng rubric “Giả thuyết có tính phản biện và có dẫn chứng kiểm thử cụ thể”, cùng nhiệm vụ rà soát rồi quyết định giữ hoặc tự sửa. |
 
 > Prototype dùng dữ liệu tổng hợp để bảo đảm ba phương án có đầu vào giống nhau. Không trình bày dữ liệu mẫu như trích đoạn thật của người được phỏng vấn. Không tự tạo kết quả kiểm thử thực tế cho bài mẫu; nếu cần minh họa, ghi rõ đây là dữ liệu giả lập.
 
@@ -85,13 +85,12 @@ Prototype được coi là sẵn sàng khi người thử tự bắt đầu, ho�
 - Hai tester (Hải Anh, Huy) chọn B; note ghi họ dùng/đọc đối chiếu rubric nhưng muốn tự tìm minh chứng và tự sửa, không nhận nguyên văn gợi ý AI.
 - Tester của phiên Cường chọn C vì muốn quét toàn bài, đồng thời nêu giao diện nhiều chữ/rối và cần khả năng rà soát lại sau khi sửa.
 - Các note đều gợi ra ma sát ở việc rà từng phần/tiêu chí trong A/B, nhưng mong muốn về mức bao quát khác nhau. Đây là tín hiệu định tính, không phải kết luận option nào tốt nhất.
-- **Hướng iteration đề xuất:** thử một màn hình tổng quan trạng thái theo rubric, vẫn cho mở căn cứ từng tiêu chí và tự quyết định sửa; kiểm tra xem có giảm công rà soát mà không làm mất quyền kiểm soát hay không. Đây là đề xuất, chờ nhóm xác nhận trong `group-feedback-synthesis.md`.
-- Các nhãn phụ trách được chuẩn hóa theo `TEAM.md`: **A — Nguyễn Hải Anh; B — Lê Quang Huy; C — Đào Kiên Cường.** Người phụ trách prototype khác với người điều phối từng phiên.
+- **Lựa chọn của nhóm: Option B.** Hai phiếu chọn B vì người học xem được căn cứ theo rubric và tự sửa; phiếu chọn C nhấn mạnh nhu cầu nhìn tổng quan toàn bài. Nhóm giữ cơ chế đối chiếu có quyền kiểm soát của B và dùng điểm mạnh về bao quát của C để định hướng vòng sau.
+- **Next Change:** thêm tóm tắt trạng thái các tiêu chí ở đầu Option B, vẫn cho mở căn cứ từng mục và tự quyết định sửa. Căn cứ, đánh đổi và ẩn số cần thử tiếp được ghi trong `group-feedback-synthesis.md`.
+- Phân công theo `TEAM.md`: **A — Nguyễn Hải Anh; B — Lê Quang Huy; C — Đào Kiên Cường.** Mỗi người phụ trách một option và điều phối một phiên thử cả A/B/C.
 
+### Liên kết với bộ file nộp
 
-
-- Đối chiếu ba file HTML để xác nhận cùng dữ liệu mẫu, rubric, tình huống và nhiệm vụ như comparison contract; phần mô tả hiện nói dữ liệu mẫu cần được chốt, nên xác nhận đây là dữ liệu giả lập nhất quán.
-- Mở từng URL trong `prototype-link.md` ở cửa sổ riêng tư hoặc tài khoản không đăng nhập để xác nhận quyền truy cập công khai.
-- Đối chiếu báo cáo nhóm với ba file `prototype-feedback-*.md`; kiểm tra thứ tự thử A/B/C và đảm bảo các nhận định trong bản tổng hợp có căn cứ từ phiếu cá nhân.
-- Chốt một Next Change và một Still Unproven trong `group-feedback-synthesis.md`, ghi nhận rõ quyết định của nhóm.
-- Đối chiếu phân công nhóm trong `README.md` và các hoạt động AI cả nhóm cùng làm trong `ai-support-log.md`.
+- Ba HTML dùng cùng bối cảnh còn khoảng ba tiếng trước deadline, bài mẫu, rubric và nhiệm vụ; khác nhau ở cách phân quyền Người–AI.
+- Ba phiếu `prototype-feedback-*.md` là nguồn cho các nhận định sau phiên; `group-feedback-synthesis.md` ghi đúng một Next Change và một Still Unproven.
+- `README.md` ghi phân công và phần việc chung; `ai-support-log.md` ghi hoạt động AI của cả nhóm.

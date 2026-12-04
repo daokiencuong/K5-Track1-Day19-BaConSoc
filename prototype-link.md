@@ -1,6 +1,8 @@
 # Prototype links — BaConSoc
 
-Ba prototype A/B/C tương ứng với phân công trong `TEAM.md`: A do Nguyễn Hải Anh phụ trách, B do Lê Quang Huy phụ trách, C do Đào Kiên Cường phụ trách. Các URL dưới đây là địa chỉ GitHub Pages được khai báo trong repo; cần kiểm tra truy cập công khai trước khi nộp.
+Ba prototype A/B/C tương ứng với phân công trong `TEAM.md`: A do Nguyễn Hải Anh phụ trách, B do Lê Quang Huy phụ trách, C do Đào Kiên Cường phụ trách. Các URL dưới đây là địa chỉ GitHub Pages của ba nguyên mẫu; cả ba trả HTTP 200 và `text/html` khi kiểm tra ngày 2026-12-04.
+
+Nhóm chọn **Option B** làm hướng tiếp tục phát triển sau khi so sánh ba phương án. A và C được giữ trong bộ nộp để thể hiện các cơ chế đã đem thử; lý do chọn B và Next Change nằm trong `group-feedback-synthesis.md`.
 
 | Option | Cơ chế | File trong repo | URL công khai |
 | --- | --- | --- | --- |

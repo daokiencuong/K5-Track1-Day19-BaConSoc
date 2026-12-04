@@ -1,6 +1,8 @@
 ### Feedback Note — Đào Kiên Cường
 
-> Phiếu phản hồi do nhóm cung cấp cho phiên Đào Kiên Cường điều phối; nội dung được dùng làm đầu vào cho bản tổng hợp nhóm.
+> Phiếu phản hồi do nhóm cung cấp cho phiên Đào Kiên Cường điều phối; tên nút và mô tả giao diện được đối chiếu với HTML hiện tại. Câu nói được ghi là nguyên văn và lựa chọn của người thử được giữ nguyên.
+
+> Bài mẫu trong HTML hiện tại có **một tiêu chí rubric** và hai phần `Dự đoán` / `Kết quả thử`. Các nhận xét về việc rà nhiều tiêu chí là kỳ vọng khi dùng với bài dài, không phải số mục có trong fixture này.
 
 #### Thông tin phiên
 * **Mã người thử:** AC (Bạn học cùng lớp · Người tham gia phỏng vấn ngày 17)
@@ -30,49 +32,49 @@
 
 #### Quan sát chi tiết theo từng Prototype
 
-##### Option A (In-line Rubric Lens · Hải Anh phụ trách)
+##### Option A (In-line Inspector · Hải Anh phụ trách)
 *(Thử đầu tiên theo thứ tự A → B → C)*
 
 | Tiêu điểm quan sát hành vi | Ghi chép khách quan: thao tác, thời điểm, lời nói nguyên văn |
 | :--- | :--- |
-| **Hành động đầu tiên: nhìn/bấm vào đâu?** | Nhìn vào danh sách tiêu chí rubric bên cột phải, click thử vào tiêu chí đầu tiên để xem văn bản trong bài mẫu đổi màu highlight. |
-| **Do dự: dừng ở đâu, khoảng bao lâu?** | Dừng khoảng 12 giây sau khi click tiêu chí thứ hai; con trỏ chuột di qua di lại giữa các đoạn văn và danh sách tiêu chí, vẻ mặt hơi sốt ruột. |
-| **Căn cứ: có mở/đọc phần tiêu chí hoặc kết quả không?** | Đọc tiêu chí bên phải và nhìn câu được tô sáng, nhưng không thấy AI đưa ra nhận xét hay đánh giá đúng/sai cụ thể nào. |
-| **Hiểu nhầm: mong đợi gì, prototype thực sự làm gì?** | Ban đầu nghĩ rằng bấm chọn tiêu chí thì hệ thống sẽ tự động chỉ ra lỗi sai hoặc tự sửa câu văn, nhưng Option A chỉ highlight cú pháp tương ứng để người dùng tự đọc tự phán đoán. |
+| **Hành động đầu tiên: nhìn/bấm vào đâu?** | Sau `Bắt đầu kiểm tra`, nhìn cột tiêu chí rubric và hai phần bài mẫu `Dự đoán` / `Kết quả thử`; phiếu không ghi rõ phần nào được chọn trước. |
+| **Do dự: dừng ở đâu, khoảng bao lâu?** | Dừng khoảng 12 giây khi phải phối hợp chọn phần bài và tiêu chí duy nhất; con trỏ di qua lại giữa bài mẫu và cột kiểm tra. |
+| **Căn cứ: có mở/đọc phần tiêu chí hoặc kết quả không?** | Đọc tiêu chí bên phải. Phiếu không ghi rõ người thử đã bấm `Kiểm tra phần này` để xem khung `Kết quả kiểm tra` hay chưa. |
+| **Hiểu nhầm: mong đợi gì, prototype thực sự làm gì?** | Ban đầu mong chọn tiêu chí là thấy ngay lỗi hoặc bản sửa. Trong HTML hiện tại, A cần thêm thao tác `Kiểm tra phần này` mới hiện bằng chứng và phần còn thiếu; A không tự sửa nội dung. |
 | **Cần trợ giúp: hỏi gì, ở bước nào?** | Quay sang hỏi người điều phối: “Ủa cái này là mình phải tự click từng tiêu chí rồi tự dò từng đoạn vậy hả Cường?” |
-| **Sửa và phục hồi: có dùng, sửa, bỏ qua gợi ý hoặc hoàn tác không?** | Không gõ sửa nội dung nào trên Option A; click tắt highlight để chuyển sang phương án tiếp theo. |
+| **Sửa và phục hồi: có dùng, sửa, bỏ qua gợi ý hoặc hoàn tác không?** | Không ghi nhận việc gõ sửa nội dung ở A; phiếu chỉ ghi người thử rời bước kiểm tra để chuyển sang B. |
 | **Kết quả: hoàn thành nhiệm vụ chưa; định giữ hay sửa; dựa vào đâu?** | Hoàn thành lượt trải nghiệm nhưng không chọn sửa ở A; nhận xét việc phải tự chọn và kiểm tra từng tiêu chí rất mất thời gian khi sắp đến hạn nộp. |
 
 * **Nhận xét của người thử về A:** “Việc phải chọn và kiểm tra từng tiêu chí như A khá mất thời gian.”
 
 ---
 
-##### Option B (Interactive Gap Workspace · Huy phụ trách)
+##### Option B (Interactive Rubric Workspace · Huy phụ trách)
 *(Thử thứ hai theo thứ tự A → B → C)*
 
 | Tiêu điểm quan sát hành vi | Ghi chép khách quan: thao tác, thời điểm, lời nói nguyên văn |
 | :--- | :--- |
-| **Hành động đầu tiên: nhìn/bấm vào đâu?** | Bấm nút mở đối chiếu Rubric; nhìn vào cột chẩn đoán bên phải và đọc phần bóc tách lỗi hổng (Gap). |
-| **Do dự: dừng ở đâu, khoảng bao lâu?** | Dừng khoảng 8–10 giây đọc câu hỏi gợi mở phản biện ở cột bên phải. |
-| **Căn cứ: có mở/đọc phần tiêu chí hoặc kết quả không?** | Đọc tiêu chí đối chiếu và xem đoạn văn bản bị đánh dấu thiếu sót; nhận thức được bài đang thiếu ý phản biện. |
-| **Hiểu nhầm: mong đợi gì, prototype thực sự làm gì?** | Hiểu đúng cơ chế không gian làm việc chia đôi, nhưng cảm thấy vẫn phải duyệt qua từng mục tiêu chí. |
-| **Cần trợ giúp: hỏi gì, ở bước nào?** | Không hỏi trợ giúp thao tác; tự chuyển qua lại giữa các tiêu chí. |
-| **Sửa và phục hồi: có dùng, sửa, bỏ qua gợi ý hoặc hoàn tác không?** | Nhìn thấy ô nhập liệu gợi mở phản biện nhưng chưa gõ chữ vì muốn xem tiếp phương án C có cách nào nhanh hơn không. |
+| **Hành động đầu tiên: nhìn/bấm vào đâu?** | Bấm `Bắt đầu kiểm tra`, rồi mở tiêu chí duy nhất ở cột phải để xem lý do `Đáp ứng một phần`. |
+| **Do dự: dừng ở đâu, khoảng bao lâu?** | Dừng khoảng 8–10 giây đọc phần giải thích bài mẫu chưa ghi số lần thử hay thời gian tải. |
+| **Căn cứ: có mở/đọc phần tiêu chí hoặc kết quả không?** | Đọc tiêu chí, câu nêu khi nào dự đoán sai và cảnh báo `Chưa đủ số liệu` cạnh đoạn kết quả thử. |
+| **Hiểu nhầm: mong đợi gì, prototype thực sự làm gì?** | Hiểu giao diện hai cột, nhưng nêu lo ngại rằng trên bài có nhiều tiêu chí sẽ phải mở từng mục để rà soát. |
+| **Cần trợ giúp: hỏi gì, ở bước nào?** | Không ghi nhận câu hỏi trợ giúp thao tác; phiếu ghi người thử muốn xem tiếp C trước khi sửa bài. |
+| **Sửa và phục hồi: có dùng, sửa, bỏ qua gợi ý hoặc hoàn tác không?** | Không ghi nhận việc gõ sửa ở B; trong HTML hiện tại, ô nhập chỉ mở sau khi chọn `Tự sửa phần kết quả` hoặc `Sửa gợi ý trước`. |
 | **Kết quả: hoàn thành nhiệm vụ chưa; định giữ hay sửa; dựa vào đâu?** | Hoàn thành lượt trải nghiệm; đánh giá B rõ ràng hơn A nhưng vẫn tốn công rà soát từng tiêu chí một. |
 
 * **Nhận xét của người thử về B:** “Cũng giống A ở chỗ vẫn phải đi qua từng tiêu chí, nếu bài dài thì check từng cái một cũng lâu.”
 
 ---
 
-##### Option C (Strict Pre-flight Auditor · Cường phụ trách)
+##### Option C (Pre-flight Audit Agent · Cường phụ trách)
 *(Thử thứ ba theo thứ tự A → B → C)*
 
 | Tiêu điểm quan sát hành vi | Ghi chép khách quan: thao tác, thời điểm, lời nói nguyên văn |
 | :--- | :--- |
-| **Hành động đầu tiên: nhìn/bấm vào đâu?** | Bấm ngay nút Quét toàn bộ bài nộp; mắt nhìn quét một lượt bảng tổng hợp trạng thái các tiêu chí Đạt / Cần xem lại. |
-| **Do dự: dừng ở đâu, khoảng bao lâu?** | Dừng khá lâu (khoảng 20 giây) trước khung so sánh Bản gốc và Bản đề xuất; cau mày nhẹ vì thấy màn hình xuất hiện khá nhiều khối chữ giải thích và thẻ cảnh báo. |
-| **Căn cứ: có mở/đọc phần tiêu chí hoặc kết quả không?** | Đọc kỹ danh mục các lỗi thiếu sót mà AI tự động phát hiện trên toàn bài; đối chiếu giữa câu văn gốc với phần gợi ý sửa đổi của AI để xem lý do vì sao bị coi là chưa đạt. |
-| **Hiểu nhầm: mong đợi gì, prototype thực sự làm gì?** | Ban đầu tưởng AI sẽ tự động thay thế luôn văn bản, nhưng sau đó thấy hệ thống vẫn để 2 lựa chọn: tự sửa hoặc áp dụng bản đề xuất kèm quyền quyết định của người dùng. |
+| **Hành động đầu tiên: nhìn/bấm vào đâu?** | Bấm `Kiểm tra toàn bộ bài mẫu`, rồi nhìn hai phần kiểm tra: phần dự đoán `Đã nêu rõ` và phần kết quả thử thiếu số liệu. |
+| **Do dự: dừng ở đâu, khoảng bao lâu?** | Dừng khoảng 20 giây ở hai khung `Nội dung hiện tại` và `Gợi ý của AI`; phiếu ghi người thử thấy màn hình nhiều khối chữ. |
+| **Căn cứ: có mở/đọc phần tiêu chí hoặc kết quả không?** | Đọc phần giải thích về số lần thử và thời gian tải còn thiếu, rồi so sánh nội dung hiện tại với gợi ý của AI. |
+| **Hiểu nhầm: mong đợi gì, prototype thực sự làm gì?** | Ban đầu tưởng AI sẽ tự thay văn bản. HTML hiện tại có ba lựa chọn `Dùng gợi ý này`, `Bỏ qua gợi ý`, `Tự sửa phần này` và chỉ giữ bản cuối khi người dùng xác nhận. |
 | **Cần trợ giúp: hỏi gì, ở bước nào?** | Hỏi người điều phối: “Sau khi mình bấm sửa xong rồi thì có nút nào bấm để AI quét lại lần nữa xem đạt chưa không?” |
 | **Sửa và phục hồi: có dùng, sửa, bỏ qua gợi ý hoặc hoàn tác không?** | Không bấm áp dụng nguyên văn bản đề xuất viết sẵn của AI; chọn chế độ tự chỉnh sửa nội dung theo ý mình dựa trên gợi ý phát hiện lỗi của AI. |
 | **Kết quả: hoàn thành nhiệm vụ chưa; định giữ hay sửa; dựa vào đâu?** | Hoàn thành trọn vẹn nhiệm vụ; quyết định chọn C vì muốn AI rà soát tổng thể toàn bài để chỉ ra các điểm mù mà bản thân chưa nhận ra. |
@@ -104,8 +106,8 @@
 
 ##### 1. Observed — Quan sát khách quan
 * Người thử chọn Option C sau khi trải nghiệm cả 3 phương án với lý do muốn thấy tổng thể thiếu sót trên toàn bài và tiết kiệm thời gian chọn từng tiêu chí.
-* Khi thao tác ở Option C, người thử dừng khoảng 20 giây trước khung so sánh Bản gốc – Bản đề xuất, từ chối áp dụng bản viết sẵn và chọn tự tay sửa nội dung.
-* Ở Option A, người thử khựng lại khoảng 12 giây và quay sang hỏi người điều phối về việc phải bấm thủ công từng tiêu chí.
+* Khi thao tác ở Option C, người thử dừng khoảng 20 giây trước hai khung `Nội dung hiện tại` và `Gợi ý của AI`, từ chối áp dụng bản viết sẵn và chọn tự tay sửa nội dung.
+* Ở Option A, người thử khựng lại khoảng 12 giây ở bước chọn phần bài và tiêu chí, rồi hỏi người điều phối về việc phải bấm thủ công.
 * Người thử chủ động hỏi về cơ chế kiểm tra lại sau khi sửa (Re-audit) và nêu rõ 4 điểm băn khoăn về độ rối giao diện, độ chính xác thực tế, việc rà soát lại và căn cứ của các nhận xét ngoài tiêu chí.
 
 ##### 2. Interpreted — Diễn giải nhận định của người làm sản phẩm
