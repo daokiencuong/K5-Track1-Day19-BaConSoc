@@ -1,6 +1,6 @@
 # BaConSoc — Three Option Design Sheet
 
-> **Trạng thái:** Bản tổng hợp Chặng 1–3, làm cơ sở dựng prototype. Cần bổ sung dữ liệu mẫu cuối cùng, link prototype và kết quả kiểm thử trước khi nộp toàn bộ lab.
+> **Trạng thái:** Bản tổng hợp Chặng 1–3 làm cơ sở cho prototype. Ba file HTML và link được ghi ở `prototype-link.md`; nhóm vẫn cần xác nhận nội dung dùng chung thực tế, quyền truy cập link và dữ kiện kiểm thử trước khi nộp.
 
 ## 1. Case và Hypothesis Problem
 
@@ -78,10 +78,20 @@ Mỗi option dùng cùng ba trạng thái:
 
 Prototype được coi là sẵn sàng khi người thử tự bắt đầu, hoàn thành cùng nhiệm vụ trên cả A/B/C, nhận ra AI làm gì, tìm được minh chứng hoặc trạng thái chưa chắc, và có thể từ chối/sửa/khôi phục mà không cần người điều phối giải thích.
 
-## 5. Phần cần hoàn thiện trước khi nộp toàn bộ lab
+## 5. Cập nhật từ feedback và rà soát trước khi nộp
 
-- Chốt và đính kèm bài mẫu tổng hợp dùng chung cho A/B/C.
-- Dựng prototype và thêm link ở `prototype-link.md`.
-- Thực hiện ba phiên thử; ghi quan sát thực tế vào ba file Feedback Note riêng.
-- Tổng hợp một Next Change và một Still Unproven dựa trên dữ kiện quan sát.
-- Bổ sung thành viên, mã học viên và đóng góp cá nhân sau khi nhóm xác nhận.
+### Học được từ ba phiên prototype
+
+- Hai tester (Hải Anh, Huy) chọn B; note ghi họ dùng/đọc đối chiếu rubric nhưng muốn tự tìm minh chứng và tự sửa, không nhận nguyên văn gợi ý AI.
+- Tester của phiên Cường chọn C vì muốn quét toàn bài, đồng thời nêu giao diện nhiều chữ/rối và cần khả năng rà soát lại sau khi sửa.
+- Các note đều gợi ra ma sát ở việc rà từng phần/tiêu chí trong A/B, nhưng mong muốn về mức bao quát khác nhau. Đây là tín hiệu định tính, không phải kết luận option nào tốt nhất.
+- **Hướng iteration đề xuất:** thử một màn hình tổng quan trạng thái theo rubric, vẫn cho mở căn cứ từng tiêu chí và tự quyết định sửa; kiểm tra xem có giảm công rà soát mà không làm mất quyền kiểm soát hay không. Đây là đề xuất, chờ nhóm xác nhận trong `group-feedback-synthesis.md`.
+- Các nhãn phụ trách được chuẩn hóa theo `TEAM.md`: **A — Nguyễn Hải Anh; B — Lê Quang Huy; C — Đào Kiên Cường.** Người phụ trách prototype khác với người điều phối từng phiên.
+
+
+
+- Đối chiếu ba file HTML để xác nhận cùng dữ liệu mẫu, rubric, tình huống và nhiệm vụ như comparison contract; phần mô tả hiện nói dữ liệu mẫu cần được chốt, nên xác nhận đây là dữ liệu giả lập nhất quán.
+- Mở từng URL trong `prototype-link.md` ở cửa sổ riêng tư hoặc tài khoản không đăng nhập để xác nhận quyền truy cập công khai.
+- Đối chiếu báo cáo nhóm với ba file `prototype-feedback-*.md`; kiểm tra thứ tự thử A/B/C và đảm bảo các nhận định trong bản tổng hợp có căn cứ từ phiếu cá nhân.
+- Chốt một Next Change và một Still Unproven trong `group-feedback-synthesis.md`, ghi nhận rõ quyết định của nhóm.
+- Đối chiếu phân công nhóm trong `README.md` và các hoạt động AI cả nhóm cùng làm trong `ai-support-log.md`.
